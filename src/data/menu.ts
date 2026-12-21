@@ -1,14 +1,14 @@
 import type { Category, MenuItem } from '../types/menu'
 
 export const categories: Category[] = [
-  { id: 'cold', title: 'Холодные закуски', emoji: '🥗' },
-  { id: 'hot', title: 'Горячие закуски', emoji: '🍗' },
-  { id: 'meat', title: 'Мясные блюда', emoji: '🥩' },
-  { id: 'soups', title: 'Супы', emoji: '🍲' },
-  { id: 'fish', title: 'Рыбные блюда', emoji: '🐟' },
-  { id: 'grill', title: 'Гриль меню', emoji: '🍢' },
-  { id: 'signature', title: 'Фирменные блюда', emoji: '🦆' },
-  { id: 'drinks', title: 'Напитки', emoji: '🍵' },
+  { id: 'cold', title: 'Холодные закуски' },
+  { id: 'hot', title: 'Горячие закуски' },
+  { id: 'meat', title: 'Мясные блюда' },
+  { id: 'soups', title: 'Супы' },
+  { id: 'fish', title: 'Рыбные блюда' },
+  { id: 'grill', title: 'Гриль меню' },
+  { id: 'signature', title: 'Фирменные блюда' },
+  { id: 'drinks', title: 'Напитки' },
 ]
 
 export const menuItems: MenuItem[] = [
@@ -21,7 +21,6 @@ export const menuItems: MenuItem[] = [
     weight: 250,
     weightUnit: 'г',
     price: 420,
-    emoji: '🥗',
     tone: 'salad',
   },
   {
@@ -32,7 +31,6 @@ export const menuItems: MenuItem[] = [
     weight: 280,
     weightUnit: 'г',
     price: 490,
-    emoji: '🥬',
     tone: 'salad',
   },
   {
@@ -43,7 +41,6 @@ export const menuItems: MenuItem[] = [
     weight: 180,
     weightUnit: 'г',
     price: 320,
-    emoji: '🍅',
     tone: 'salad',
   },
   {
@@ -54,7 +51,6 @@ export const menuItems: MenuItem[] = [
     weight: 150,
     weightUnit: 'г',
     price: 690,
-    emoji: '🥩',
     tone: 'meat',
   },
 
@@ -67,7 +63,6 @@ export const menuItems: MenuItem[] = [
     weight: 225,
     weightUnit: 'г',
     price: 1790,
-    emoji: '🍗',
     tone: 'hot',
   },
   {
@@ -78,7 +73,6 @@ export const menuItems: MenuItem[] = [
     weight: 225,
     weightUnit: 'г',
     price: 720,
-    emoji: '🦆',
     tone: 'hot',
   },
   {
@@ -89,7 +83,6 @@ export const menuItems: MenuItem[] = [
     weight: 225,
     weightUnit: 'г',
     price: 620,
-    emoji: '🍖',
     tone: 'meat',
   },
   {
@@ -100,7 +93,6 @@ export const menuItems: MenuItem[] = [
     weight: 225,
     weightUnit: 'г',
     price: 450,
-    emoji: '🍗',
     tone: 'hot',
   },
 
@@ -113,7 +105,6 @@ export const menuItems: MenuItem[] = [
     weight: 320,
     weightUnit: 'г',
     price: 890,
-    emoji: '🍖',
     tone: 'meat',
   },
   {
@@ -124,7 +115,6 @@ export const menuItems: MenuItem[] = [
     weight: 300,
     weightUnit: 'г',
     price: 590,
-    emoji: '🍗',
     tone: 'hot',
   },
   {
@@ -135,7 +125,6 @@ export const menuItems: MenuItem[] = [
     weight: 350,
     weightUnit: 'г',
     price: 790,
-    emoji: '🍗',
     tone: 'hot',
   },
   {
@@ -146,7 +135,6 @@ export const menuItems: MenuItem[] = [
     weight: 280,
     weightUnit: 'г',
     price: 680,
-    emoji: '🦆',
     tone: 'hot',
   },
 
@@ -159,7 +147,6 @@ export const menuItems: MenuItem[] = [
     weight: 350,
     weightUnit: 'г',
     price: 390,
-    emoji: '🍲',
     tone: 'soup',
   },
   {
@@ -170,7 +157,6 @@ export const menuItems: MenuItem[] = [
     weight: 300,
     weightUnit: 'г',
     price: 450,
-    emoji: '🍄',
     tone: 'soup',
   },
   {
@@ -181,7 +167,6 @@ export const menuItems: MenuItem[] = [
     weight: 350,
     weightUnit: 'г',
     price: 430,
-    emoji: '🍲',
     tone: 'soup',
   },
   {
@@ -192,7 +177,6 @@ export const menuItems: MenuItem[] = [
     weight: 350,
     weightUnit: 'г',
     price: 480,
-    emoji: '🐟',
     tone: 'fish',
   },
 
@@ -205,7 +189,6 @@ export const menuItems: MenuItem[] = [
     weight: 220,
     weightUnit: 'г',
     price: 890,
-    emoji: '🐟',
     tone: 'fish',
   },
   {
@@ -216,7 +199,6 @@ export const menuItems: MenuItem[] = [
     weight: 300,
     weightUnit: 'г',
     price: 990,
-    emoji: '🐠',
     tone: 'fish',
   },
   {
@@ -227,7 +209,6 @@ export const menuItems: MenuItem[] = [
     weight: 200,
     weightUnit: 'г',
     price: 780,
-    emoji: '🦐',
     tone: 'fish',
   },
   {
@@ -238,7 +219,6 @@ export const menuItems: MenuItem[] = [
     weight: 350,
     weightUnit: 'г',
     price: 690,
-    emoji: '🐟',
     tone: 'fish',
   },
 
@@ -251,7 +231,6 @@ export const menuItems: MenuItem[] = [
     weight: 300,
     weightUnit: 'г',
     price: 590,
-    emoji: '🍢',
     tone: 'grill',
   },
   {
@@ -262,7 +241,6 @@ export const menuItems: MenuItem[] = [
     weight: 280,
     weightUnit: 'г',
     price: 640,
-    emoji: '🍢',
     tone: 'grill',
   },
   {
@@ -273,7 +251,6 @@ export const menuItems: MenuItem[] = [
     weight: 350,
     weightUnit: 'г',
     price: 1490,
-    emoji: '🥩',
     tone: 'grill',
   },
   {
@@ -284,7 +261,6 @@ export const menuItems: MenuItem[] = [
     weight: 250,
     weightUnit: 'г',
     price: 390,
-    emoji: '🍆',
     tone: 'salad',
   },
 
@@ -297,7 +273,6 @@ export const menuItems: MenuItem[] = [
     weight: 400,
     weightUnit: 'г',
     price: 1290,
-    emoji: '🦆',
     tone: 'hot',
   },
   {
@@ -308,7 +283,6 @@ export const menuItems: MenuItem[] = [
     weight: 320,
     weightUnit: 'г',
     price: 520,
-    emoji: '🫓',
     tone: 'hot',
   },
   {
@@ -319,7 +293,6 @@ export const menuItems: MenuItem[] = [
     weight: 250,
     weightUnit: 'г',
     price: 470,
-    emoji: '🥟',
     tone: 'hot',
   },
   {
@@ -330,7 +303,6 @@ export const menuItems: MenuItem[] = [
     weight: 280,
     weightUnit: 'г',
     price: 1190,
-    emoji: '🍖',
     tone: 'meat',
   },
 
@@ -343,7 +315,6 @@ export const menuItems: MenuItem[] = [
     weight: 300,
     weightUnit: 'мл',
     price: 190,
-    emoji: '🥤',
     tone: 'drink',
   },
   {
@@ -354,7 +325,6 @@ export const menuItems: MenuItem[] = [
     weight: 250,
     weightUnit: 'мл',
     price: 230,
-    emoji: '☕',
     tone: 'drink',
   },
   {
@@ -365,7 +335,6 @@ export const menuItems: MenuItem[] = [
     weight: 400,
     weightUnit: 'мл',
     price: 250,
-    emoji: '🍵',
     tone: 'drink',
   },
   {
@@ -376,7 +345,6 @@ export const menuItems: MenuItem[] = [
     weight: 300,
     weightUnit: 'мл',
     price: 170,
-    emoji: '🍒',
     tone: 'drink',
   },
 ]

@@ -22,9 +22,7 @@ export function Hero() {
 
         <div className="hero__visual" aria-hidden="true">
           <div className="hero__glow" />
-          <div className="hero__plate">
-            <span className="hero__dish">🦆</span>
-          </div>
+          <div className="hero__plate" />
           <div className="hero__leaf hero__leaf--one" />
           <div className="hero__leaf hero__leaf--two" />
           <div className="hero__leaf hero__leaf--three" />

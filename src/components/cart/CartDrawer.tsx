@@ -70,11 +70,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
               {lines.map(({ line, item }) => (
                 <li key={line.itemId} className="drawer-item">
                   <div className={`drawer-item__photo tone-${item.tone}`}>
-                    {item.image ? (
-                      <img src={item.image} alt={item.title} />
-                    ) : (
-                      <span aria-hidden="true">{item.emoji}</span>
-                    )}
+                    {item.image && <img src={item.image} alt={item.title} />}
                   </div>
                   <div className="drawer-item__info">
                     <div className="drawer-item__top">

@@ -14,13 +14,7 @@ export function ProductCard({ item }: ProductCardProps) {
   return (
     <article className={`card${qty > 0 ? ' card--in-cart' : ''}`}>
       <div className={`card__photo tone-${item.tone}`}>
-        {item.image ? (
-          <img src={item.image} alt={item.title} loading="lazy" />
-        ) : (
-          <span className="card__emoji" role="img" aria-label={item.title}>
-            {item.emoji}
-          </span>
-        )}
+        {item.image && <img src={item.image} alt={item.title} loading="lazy" />}
         {qty > 0 && (
           <span className="card__count" aria-label={`В корзине: ${qty}`}>
             {qty}

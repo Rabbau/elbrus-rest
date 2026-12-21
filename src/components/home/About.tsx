@@ -10,9 +10,6 @@ const features = [
 export function About() {
   return (
     <section className="about" id="about">
-      <div className="about__bg" aria-hidden="true">
-        <span className="about__dish">🍗</span>
-      </div>
       <div className="container about__inner">
         <div className="about__content">
           <div className="section__head section__head--light">

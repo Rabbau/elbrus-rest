@@ -13,8 +13,6 @@ export type DishTone = 'meat' | 'fish' | 'soup' | 'salad' | 'grill' | 'drink' | 
 export interface Category {
   id: CategorySlug
   title: string
-  /** Эмодзи-заглушка, пока нет фотографий блюд */
-  emoji: string
 }
 
 export interface MenuItem {
@@ -25,9 +23,9 @@ export interface MenuItem {
   weight: number
   weightUnit: 'г' | 'мл'
   price: number
-  /** Путь к фотографии блюда. Пока не задан — рисуем заглушку */
+  /** Путь к фотографии блюда. Пока не задан — рисуем тёмную заглушку */
   image?: string
-  emoji: string
+  /** Оттенок тёмной заглушки, пока нет фото */
   tone: DishTone
 }
 
