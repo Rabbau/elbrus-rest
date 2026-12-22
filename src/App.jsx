@@ -1,120 +1,64 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import './index.css'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      <header className="header">
+        <div className="header__inner">
+          <a className="logo" href="#top">LOGOS</a>
 
-      <div className="ticks"></div>
+          <input
+            className="address"
+            type="text"
+            placeholder="Введите адрес доставки"
+            aria-label="Адрес доставки"
+          />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+          <div className="contacts">
+            <span className="contacts__label">Контакты:</span>
+            <a className="contacts__phone" href="tel:89005553535">
+              89005553535
+            </a>
+          </div>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+          <button className="cart-btn" type="button">
+            <span>Корзина</span>
+            <span className="cart-btn__divider" />
+            <span className="cart-btn__badge">4</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="top">
+        <section className="hero">
+          <div className="hero__inner">
+            <div className="hero__content">
+              <h1 className="hero__title">
+                Доставка вкуснейших блюд <span>за 60 минут</span>
+              </h1>
+              <a className="hero__cta" href="#menu">
+                Еще не проголодался?
+              </a>
+            </div>
+            <div aria-hidden="true" />
+          </div>
+        </section>
+
+        <nav className="catnav" id="menu" aria-label="Категории меню">
+          <div className="catnav__list">
+            <a className="catnav__link catnav__link--active" href="#cold">Х.закуски</a>
+            <a className="catnav__link" href="#hot">Г.закуски</a>
+            <a className="catnav__link" href="#meat">Мясо</a>
+            <a className="catnav__link" href="#soups">Супы</a>
+            <a className="catnav__link" href="#fish">Рыбные блюда</a>
+            <a className="catnav__link" href="#grill">Гриль</a>
+            <a className="catnav__link" href="#signature">Фирменное</a>
+            <a className="catnav__link" href="#drinks">Напитки</a>
+          </div>
+        </nav>
+      </main>
+
+      <footer className="footer" />
     </>
   )
 }
