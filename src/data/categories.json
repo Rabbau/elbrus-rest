@@ -1,0 +1,10 @@
+[
+  { "id": "cold", "title": "Холодные закуски", "order": 1 },
+  { "id": "hot", "title": "Горячие закуски", "order": 2 },
+  { "id": "meat", "title": "Мясные блюда", "order": 3 },
+  { "id": "soups", "title": "Супы", "order": 4 },
+  { "id": "fish", "title": "Рыбные блюда", "order": 5 },
+  { "id": "grill", "title": "Гриль меню", "order": 6 },
+  { "id": "signature", "title": "Фирменные блюда", "order": 7 },
+  { "id": "drinks", "title": "Напитки", "order": 8 }
+]

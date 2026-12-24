@@ -1,0 +1,139 @@
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.item:hover {
+  border-color: var(--line-strong);
+}
+
+.itemOpen {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: #504c4a;
+}
+
+.heading {
+  margin: 0;
+  font-size: inherit;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  min-height: 62px;
+  padding: 16px 22px;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  transition: background-color 0.18s ease;
+}
+
+.trigger:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.chevron {
+  position: relative;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.chevron::before,
+.chevron::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.chevron::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.itemOpen .chevron {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.itemOpen .chevron::after {
+  opacity: 0;
+}
+
+.panel {
+  border-top: 1px solid var(--line);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panelInner {
+  padding: 18px 22px 22px;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.panelInner p + p {
+  margin-top: 10px;
+}
+
+.panelInner ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.panelInner li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.panelInner li::before {
+  content: '';
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-hover);
+}
+
+@media (max-width: 560px) {
+  .trigger {
+    min-height: 56px;
+    padding: 14px 16px;
+    font-size: 15.5px;
+  }
+
+  .panelInner {
+    padding: 14px 16px 18px;
+    font-size: 14px;
+  }
+}

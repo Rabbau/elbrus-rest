@@ -1,16 +1,80 @@
-# React + Vite
+# LOGOS — доставка еды
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Фронтенд сайта доставки ресторана LOGOS: каталог, карточка блюда, корзина, оформление заказа, страница доставки, блоки «Наше кафе» и «Контакты». Интерфейс на русском, тёмная тема с зелёным акцентом, шрифт Roboto.
 
-Currently, two official plugins are available:
+## Стек
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- JavaScript (JSX) без TypeScript — по запросу заказчика; TypeScript-версия лежит отдельно в ветке `TS-vers`
+- React 19 + Vite 8
+- React Router 7 (`BrowserRouter`)
+- Zustand для корзины
+- CSS Modules + общие токены в `src/index.css`
+- Vitest + jsdom + Testing Library
 
-## React Compiler
+## Запуск
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev      # локальная разработка (http://localhost:5173)
+npm run build    # production-сборка в dist/
+npm run preview  # предпросмотр production-сборки
+npm run lint     # ESLint
+npm test         # тесты (vitest run)
+npm run test:watch
+```
 
-## Expanding the ESLint configuration
+## Маршруты
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Маршрут | Содержимое |
+| --- | --- |
+| `/` | баннер «Доставка вкуснейших блюд за 60 минут», 8 категорий с лентами блюд, «Наше кафе», «Контакты» |
+| `/product/:id` | фото, название, описание, вес, цена, БЖУ и ккал, «Вернуться назад», «С этим товаром покупают» (4 карточки); неизвестный id — 404 |
+| `/cart` | позиции со степпером и удалением, «Добавить к заказу» (напитки), итог, «Оформить заказ»; при пустой корзине открывается модальное окно |
+| `/checkout` | форма заказа; при пустой корзине перенаправляет в `/cart`; после отправки — экран подтверждения с номером заказа |
+| `/delivery` | карта-заглушка, информация о доставке, самовывозе и минимальном заказе, аккордеон из 6 пунктов |
+| `*` | страница 404 |
+
+Шапка, меню категорий и футер общие для всех страниц. На главной меню категорий закрепляется под шапкой, клик по категории прокручивает к секции, активная категория меняется при скролле. С других страниц клик по категории ведёт на `/#<id>`.
+
+## Данные и логика
+
+- `src/data/categories.json` — 8 категорий; `src/data/products.json` — 32 блюда (по 4 на категорию) с описанием, весом, ценой, БЖУ/ккал, `relatedIds`; `src/data/settings.json` — пороги: `freeDeliveryFrom: 400`, `minOrder: 0`, `deliveryMinutes: 60`.
+- Доступ к данным и поиск — в `src/data/menu.js`.
+- Корзина хранится в `localStorage` под ключом `logos-cart-v1`. Повреждённые данные, неизвестные id, нулевые и отрицательные количества игнорируются, количество ограничено 99 шт. на позицию.
+- Счётчик в шапке и подпись «в корзине N товаров» считают сумму `qty` с правильным склонением. Итог = сумма `price × qty`; стоимость доставки к итогу не прибавляется.
+- Форма заказа проверяется в `src/lib/validation.js`: имя и телефон обязательны (маска `+7 (999) 999-99-99`), при доставке обязательны улица и дом, при самовывозе адрес скрыт; «Сдача с» доступна только для наличных и при заполнении не может быть меньше итога; «Ко времени» требует время в пределах 10:00–21:00; число персон — целое от 1; без согласия на обработку данных кнопка отправки неактивна. Отправка имитируется, бэкенда нет: после успешной отправки корзина очищается и показывается подтверждение с номером заказа.
+- Фото блюд — нейтральные SVG-заглушки в `public/images/`. `src/assets/about-us.png` — изображение для блока «Наше кафе».
+
+## Структура
+
+```
+src/
+  App.jsx, main.jsx           маршрутизация и точка входа
+  index.css                   токены, reset, общие классы
+  components/
+    layout/                   Layout, Header, CategoryNav, Footer
+    catalog/                  ProductCard, Carousel
+    ui/                       Button, Stepper, Input, SegmentedControl, RadioGroup, Checkbox, Modal, Accordion, Icons, MapPlaceholder
+    pages/                    HomePage, Hero, About, Contacts, ProductPage, CartPage, CheckoutPage, DeliveryPage, NotFoundPage
+  data/                       JSON-данные и модуль доступа menu.js
+  lib/                        format.js, validation.js
+  store/                      cartStore.js
+  test/                       setup.js
+```
+
+## Проверки
+
+- `npm run lint` — без ошибок и предупреждений.
+- `npm test` — 60 тестов: форматирование цен, веса, склонения и телефонная маска; правила формы и payload заказа; стор корзины, персистентность, повреждённые данные; данные меню; модальное окно (крестик, фон, Esc, focus trap); аккордеон (один открытый пункт, стрелки, Home/End, Enter/Space); сценарий оформления заказа на `CheckoutPage`.
+- `npm run build` — production-сборка проходит.
+- В браузере (Chromium/Edge через CDP) проверен сквозной сценарий: главная → клик по категории → добавление из ленты и степпера → карточка блюда → «Вернуться назад» → перезагрузка с сохранённой корзиной → корзина → оформление → подтверждение и очистка корзины; прямые загрузки и перезагрузки `/delivery`, `/product/:id`, `/checkout` с пустой корзиной, неизвестный маршрут и неизвестный id. Горизонтальной прокрутки на 360, 768 и 1440 px нет.
+
+## Допущения и TODO
+
+- «Войти» и поле адреса в шапке — неактивные заглушки: макетов и логики для них нет.
+- Соцсети в блоке «Контакты» — заглушки-кнопки без реальных ссылок.
+- График работы «Ежедневно с 10:00 до 22:00» — предположение, помечено `TODO` в коде; время доставки «ко времени» ограничено 10:00–21:00 по ТЗ.
+- Город и адрес взяты из макета/ТЗ (Москва, улица Корабельщиков, дом 69); карта — стилизованная заглушка, помечена `TODO`.
+- Пороги доставки берутся только из `src/data/settings.json`; при изменении `minOrder` корзина и страница доставки подхватят новое значение.
+- `BrowserRouter` требует SPA-fallback на хостинге (все неизвестные пути отдавать `index.html`); `npm run dev` и `npm run preview` уже так работают.
+- Открытые вопросы из ТЗ (реальные пороги, время доставки, соцсети, оригиналы фото/иконок, страницы «О ресторане», «Возврат товара», «Акции», бэкенд и онлайн-оплата) не реализованы до ответа заказчика.

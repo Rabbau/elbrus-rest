@@ -1,0 +1,51 @@
+.carousel {
+  width: 100%;
+  padding: 4px 4px 12px;
+  margin: -4px -4px -4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+
+.carousel::-webkit-scrollbar {
+  height: 6px;
+}
+
+.carousel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.carousel::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.track {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.track > * {
+  flex: 0 0 calc((100% - 48px) / 4);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 900px) {
+  .track > * {
+    flex-basis: 300px;
+  }
+}
+
+@media (max-width: 560px) {
+  .track {
+    gap: 12px;
+  }
+
+  .track > * {
+    flex-basis: 82%;
+  }
+}
