@@ -7,16 +7,17 @@
   justify-content: center;
   padding: 20px;
   background: rgba(13, 12, 12, 0.72);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(5px);
   animation: overlay-in 0.18s ease both;
 }
 
 .dialog {
+  position: relative;
   width: min(100%, 480px);
   max-height: calc(100vh - 40px);
   overflow-y: auto;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 18px;
   background: #353231;
   box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
   animation: dialog-in 0.2s ease both;
@@ -24,6 +25,12 @@
 
 .dialog:focus {
   outline: none;
+}
+
+.dialogCentered {
+  width: min(100%, 380px);
+  padding: 34px 28px 28px;
+  text-align: center;
 }
 
 .header {
@@ -34,11 +41,34 @@
   padding: 24px 24px 0;
 }
 
+.headerCentered {
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 0;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-light);
+}
+
 .title {
   color: var(--text);
   font-size: 24px;
   font-weight: 700;
   line-height: 1.2;
+}
+
+.dialogCentered .title {
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .close {
@@ -61,6 +91,13 @@
   background: rgba(255, 255, 255, 0.16);
 }
 
+.closeCorner {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  margin: 0;
+}
+
 .body {
   padding: 14px 24px 24px;
   color: var(--text-muted);
@@ -74,6 +111,11 @@
   justify-content: flex-end;
   gap: 10px;
   padding: 0 24px 24px;
+}
+
+.footerCentered {
+  justify-content: center;
+  padding: 22px 0 0;
 }
 
 @keyframes overlay-in {
@@ -105,12 +147,24 @@
     padding: 20px 20px 0;
   }
 
+  .headerCentered {
+    padding: 0;
+  }
+
+  .dialogCentered {
+    padding: 30px 20px 22px;
+  }
+
   .body {
     padding: 12px 20px 20px;
   }
 
   .footer {
     padding: 0 20px 20px;
+  }
+
+  .footerCentered {
+    padding: 20px 0 0;
   }
 
   .title {

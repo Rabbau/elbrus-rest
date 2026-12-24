@@ -3,23 +3,41 @@
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 4px;
-  min-width: 138px;
-  height: 44px;
-  padding: 4px;
-  border: 1px solid var(--line);
+  gap: 2px;
+  min-width: 140px;
+  height: 42px;
+  padding: 0 4px;
   border-radius: var(--radius);
-  background: rgba(0, 0, 0, 0.16);
+  background: var(--accent);
+  color: #fff;
+}
+
+.stepper.pill {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.stepper.round {
+  gap: 8px;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .stepper.sm {
-  min-width: 118px;
+  min-width: 122px;
   height: 38px;
 }
 
 .stepper.lg {
-  min-width: 156px;
+  min-width: 170px;
   height: 50px;
+}
+
+.stepper.round.sm {
+  min-width: 0;
+  height: auto;
 }
 
 .button {
@@ -28,29 +46,48 @@
   width: 34px;
   height: 34px;
   flex-shrink: 0;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--text);
+  border-radius: 7px;
+  background: transparent;
+  color: #fff;
   font-size: 22px;
   font-weight: 400;
   line-height: 1;
   transition: background-color 0.18s ease, opacity 0.18s ease;
 }
 
+.button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+}
+
 .sm .button {
-  width: 28px;
-  height: 28px;
-  font-size: 19px;
+  width: 30px;
+  height: 30px;
+  font-size: 20px;
 }
 
 .lg .button {
-  width: 40px;
-  height: 40px;
-  font-size: 24px;
+  width: 42px;
+  height: 42px;
+  font-size: 26px;
 }
 
-.button:hover:not(:disabled) {
+.stepper.round .button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
   background: var(--accent);
+  color: #fff;
+  font-size: 19px;
+}
+
+.stepper.round .button:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.stepper.round.sm .button {
+  width: 30px;
+  height: 30px;
+  font-size: 18px;
 }
 
 .button:disabled {
@@ -60,13 +97,26 @@
 .center {
   flex: 1;
   min-width: 0;
-  padding: 0 4px;
-  color: var(--text);
+  padding: 0 6px;
+  color: #fff;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.1;
   text-align: center;
   white-space: nowrap;
+}
+
+.lg .center {
+  font-size: 15px;
+}
+
+.stepper.round .center {
+  flex: 0 0 auto;
+  min-width: 22px;
+  padding: 0 2px;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 500;
 }
 
 .badge {

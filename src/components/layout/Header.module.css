@@ -12,7 +12,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
+  gap: 26px;
   width: 100%;
   max-width: 1289px;
   height: 100%;
@@ -33,45 +33,108 @@
   opacity: 0.78;
 }
 
+.addressBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 360px;
+  max-width: 390px;
+  height: 46px;
+  padding: 0 5px 0 40px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.08);
+  transition: background-color 0.18s ease;
+}
+
+.addressBox:hover {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.addressPin {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
 .address {
   flex: 1;
-  max-width: 390px;
-  height: 48px;
-  padding: 0 18px;
+  min-width: 0;
+  height: 100%;
+  padding: 0 8px 0 0;
   border: none;
-  border-radius: var(--radius);
   outline: none;
-  background: rgba(255, 255, 255, 0.08);
+  background: transparent;
   color: var(--text);
-  font-size: 15px;
+  font-size: 14.5px;
   cursor: default;
 }
 
 .address::placeholder {
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.72);
 }
 
-.address:focus-visible {
+.addressBox:focus-within {
   box-shadow: 0 0 0 2px var(--accent);
+}
+
+.searchBtn {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.searchBtn:disabled {
+  cursor: default;
+  opacity: 1;
 }
 
 .contacts {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   flex-shrink: 0;
-  line-height: 1.25;
+  gap: 10px;
+}
+
+.phoneIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  transition: background-color 0.18s ease;
+}
+
+.phoneIcon:hover {
+  background: var(--accent-hover);
+}
+
+.contactsText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.15;
 }
 
 .contactsLabel {
-  color: var(--text);
+  color: var(--text-muted);
   font-size: 11px;
-  opacity: 0.85;
 }
 
 .contactsPhone {
   color: var(--text);
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 500;
   white-space: nowrap;
   transition: opacity 0.2s ease;
 }
@@ -102,9 +165,9 @@
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  gap: 12px;
+  gap: 10px;
   height: 46px;
-  padding: 0 12px 0 20px;
+  padding: 0 12px 0 18px;
   border-radius: var(--radius);
   background: var(--accent);
   color: var(--text);
@@ -119,18 +182,12 @@
   background: var(--accent-hover);
 }
 
-.cartDivider {
-  width: 1px;
-  height: 24px;
-  background: rgba(255, 255, 255, 0.4);
-}
-
 .cartBadge {
   display: grid;
   place-items: center;
   min-width: 26px;
   height: 26px;
-  padding: 0 5px;
+  padding: 0 6px;
   border-radius: 999px;
   background: #fff;
   color: var(--header-bg);
@@ -147,11 +204,27 @@
   }
 
   .inner {
-    gap: 20px;
+    gap: 18px;
   }
 
-  .address {
+  .addressBox {
+    flex-basis: 280px;
     max-width: 320px;
+  }
+}
+
+@media (max-width: 1020px) {
+  .contactsLabel {
+    display: none;
+  }
+
+  .phoneIcon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .contactsPhone {
+    font-size: 14px;
   }
 }
 
@@ -176,18 +249,15 @@
     grid-area: logo;
   }
 
-  .address {
+  .addressBox {
     grid-area: address;
-    width: 100%;
     max-width: none;
+    width: 100%;
     height: 44px;
   }
 
   .contacts {
     grid-area: contacts;
-    flex-direction: row;
-    align-items: baseline;
-    gap: 6px;
   }
 
   .login {
@@ -215,12 +285,8 @@
     font-size: 21px;
   }
 
-  .contactsLabel {
-    font-size: 10px;
-  }
-
   .contactsPhone {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .login {
@@ -228,14 +294,10 @@
   }
 
   .cartBtn {
-    gap: 8px;
+    gap: 7px;
     height: 42px;
-    padding: 0 9px 0 14px;
+    padding: 0 9px 0 13px;
     font-size: 13px;
-  }
-
-  .cartDivider {
-    height: 20px;
   }
 
   .cartBadge {

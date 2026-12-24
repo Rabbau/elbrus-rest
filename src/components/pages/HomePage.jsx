@@ -50,13 +50,9 @@ export function HomePage() {
                 aria-labelledby={`${category.id}-title`}
               >
                 <div className={styles.head}>
-                  <h2 id={`${category.id}-title`} className={styles.title}>
+                  <h2 id={`${category.id}-title`} className="bar-title">
                     {category.title}
                   </h2>
-                  <span className={styles.count}>
-                    {categoryProducts.length}{' '}
-                    {categoryProducts.length === 1 ? 'блюдо' : categoryProducts.length < 5 ? 'блюда' : 'блюд'}
-                  </span>
                 </div>
 
                 <Carousel ariaLabel={`Блюда категории «${category.title}»`}>

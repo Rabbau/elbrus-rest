@@ -1,5 +1,6 @@
 import { Modal } from '../ui/Modal'
 import { Button } from '../ui/Button'
+import { CartIcon } from '../ui/Icons'
 
 export function EmptyCartModal({ open, onClose, onGoMenu }) {
   return (
@@ -7,19 +8,13 @@ export function EmptyCartModal({ open, onClose, onGoMenu }) {
       open={open}
       onClose={onClose}
       title="Корзина пуста"
+      centered
+      icon={<CartIcon width={30} height={30} />}
       footer={
-        <>
-          <Button variant="secondary" onClick={onClose}>
-            Закрыть
-          </Button>
-          <Button onClick={onGoMenu}>Перейти в меню</Button>
-        </>
+        <Button size="lg" onClick={onGoMenu}>
+          Посмотреть меню
+        </Button>
       }
-    >
-      <p>
-        В корзине пока нет товаров. Добавьте блюда из меню — приготовим их после подтверждения
-        заказа и доставим горячими.
-      </p>
-    </Modal>
+    />
   )
 }

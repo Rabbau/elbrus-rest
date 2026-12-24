@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useCart } from '../../store/cartStore'
 import { formatPrice, formatWeight } from '../../lib/format'
 import { Button } from '../ui/Button'
+import { CartIcon } from '../ui/Icons'
 import { Stepper } from '../ui/Stepper'
 import styles from './ProductCard.module.css'
 
@@ -11,29 +12,35 @@ export function ProductCard({ product }) {
 
   return (
     <article className={styles.card}>
-      <Link
-        to={`/product/${product.id}`}
-        className={styles.imageLink}
-        aria-label={`Открыть карточку блюда «${product.title}»`}
-      >
-        <img
-          className={styles.image}
-          src={product.image}
-          alt={product.title}
-          width="800"
-          height="600"
-        />
-      </Link>
+      <div className={styles.media}>
+        <Link
+          to={`/product/${product.id}`}
+          className={styles.imageLink}
+          aria-label={`Открыть карточку блюда «${product.title}»`}
+        >
+          <img
+            className={styles.image}
+            src={product.image}
+            alt={product.title}
+            width="800"
+            height="600"
+          />
+        </Link>
+
+        <span className={styles.weight}>{formatWeight(product.weightG)}</span>
+        {qty > 0 ? (
+          <span className={styles.qtyBadge} aria-label={`В корзине: ${qty}`}>
+            {qty}
+          </span>
+        ) : null}
+      </div>
 
       <div className={styles.body}>
-        <div className={styles.metaRow}>
-          <h3 className={styles.title}>
-            <Link to={`/product/${product.id}`} className={styles.titleLink}>
-              {product.title}
-            </Link>
-          </h3>
-          <span className={styles.weight}>{formatWeight(product.weightG)}</span>
-        </div>
+        <h3 className={styles.title}>
+          <Link to={`/product/${product.id}`} className={styles.titleLink}>
+            {product.title}
+          </Link>
+        </h3>
 
         <p className={styles.description}>{product.description}</p>
 
@@ -46,6 +53,7 @@ export function ProductCard({ product }) {
                 onClick={() => add(product.id)}
                 aria-label={`Добавить в корзину: ${product.title}`}
               >
+                <CartIcon width={17} height={17} />
                 В корзину
               </Button>
             </>
@@ -56,7 +64,6 @@ export function ProductCard({ product }) {
               onDecrement={() => decrement(product.id)}
               onIncrement={() => add(product.id)}
               center={formatPrice(product.price)}
-              badge={qty}
               ariaLabel={`Количество блюда «${product.title}»`}
             />
           )}

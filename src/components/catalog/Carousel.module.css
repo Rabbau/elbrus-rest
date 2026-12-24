@@ -25,11 +25,11 @@
 .track {
   display: flex;
   align-items: stretch;
-  gap: 16px;
+  gap: 20px;
 }
 
 .track > * {
-  flex: 0 0 calc((100% - 48px) / 4);
+  flex: 0 0 calc((100% - 60px) / 4);
   min-width: 0;
   scroll-snap-align: start;
 }

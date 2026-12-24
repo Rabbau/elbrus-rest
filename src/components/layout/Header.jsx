@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useCart } from '../../store/cartStore'
+import { CartIcon, PhoneIcon, PinIcon, SearchIcon } from '../ui/Icons'
 import styles from './Header.module.css'
 
 export function Header() {
@@ -17,20 +18,39 @@ export function Header() {
           LOGOS
         </Link>
 
-        <input
-          className={styles.address}
-          type="text"
-          placeholder="Введите адрес доставки"
-          aria-label="Адрес доставки"
-          readOnly
-          title="Поиск по адресу пока недоступен"
-        />
+        <div className={styles.addressBox} title="Поиск по адресу пока недоступен">
+          <PinIcon className={styles.addressPin} width={18} height={18} />
+          <input
+            className={styles.address}
+            type="text"
+            placeholder="Введите адрес доставки"
+            aria-label="Адрес доставки"
+            readOnly
+          />
+          <button
+            className={styles.searchBtn}
+            type="button"
+            aria-label="Найти адрес на карте"
+            disabled
+          >
+            <SearchIcon width={17} height={17} />
+          </button>
+        </div>
 
         <div className={styles.contacts}>
-          <span className={styles.contactsLabel}>Контакты:</span>
-          <a className={styles.contactsPhone} href="tel:+79005553535">
-            89005553535
+          <a
+            className={styles.phoneIcon}
+            href="tel:+79005553535"
+            aria-label="Позвонить в ресторан"
+          >
+            <PhoneIcon width={18} height={18} />
           </a>
+          <div className={styles.contactsText}>
+            <span className={styles.contactsLabel}>Контакты:</span>
+            <a className={styles.contactsPhone} href="tel:+79005553535">
+              +7 (900) 555-35-35
+            </a>
+          </div>
         </div>
 
         <button
@@ -48,8 +68,8 @@ export function Header() {
           onClick={openCart}
           aria-label={`Корзина, товаров: ${totalCount}`}
         >
+          <CartIcon width={19} height={19} />
           <span>Корзина</span>
-          <span className={styles.cartDivider} aria-hidden="true" />
           <span className={styles.cartBadge}>{totalCount}</span>
         </button>
       </div>

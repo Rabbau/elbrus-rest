@@ -1,89 +1,90 @@
-import { ClockIcon, MailIcon, PhoneIcon, PinIcon } from '../ui/Icons'
+import {
+  MailIcon,
+  OkIcon,
+  PinIcon,
+  TelegramIcon,
+  VkIcon,
+  WhatsAppIcon,
+} from '../ui/Icons'
 import { MapPlaceholder } from '../ui/MapPlaceholder'
 import styles from './Contacts.module.css'
 
-const socials = ['ВКонтакте', 'Telegram', 'WhatsApp', 'Одноклассники']
+const socials = [
+  { name: 'ВКонтакте', Icon: VkIcon },
+  { name: 'Telegram', Icon: TelegramIcon },
+  { name: 'WhatsApp', Icon: WhatsAppIcon },
+  { name: 'Одноклассники', Icon: OkIcon },
+]
 
 const preventPlaceholder = (event) => event.preventDefault()
 
 export function Contacts() {
   return (
     <section className={styles.contacts} id="contacts" aria-labelledby="contacts-title">
-      <div className="container">
-        <div className="section-head">
-          <div>
-            <span className="section-eyebrow">Как нас найти</span>
-            <h2 id="contacts-title" className="section-title">
-              Контакты
-            </h2>
-          </div>
-        </div>
+      <div className={styles.mapBg} aria-hidden="true">
+        <MapPlaceholder />
+      </div>
+      <div className={styles.shade} aria-hidden="true" />
 
-        <div className={styles.grid}>
-          <MapPlaceholder />
+      <div className={`container ${styles.container}`}>
+        <div className={styles.card}>
+          <h2 id="contacts-title" className={`bar-title ${styles.title}`}>
+            Контакты
+          </h2>
 
-          <div className={styles.info}>
-            <article className={styles.card}>
-              <span className={styles.icon} aria-hidden="true">
-                <PinIcon width={20} height={20} />
-              </span>
-              <div>
-                <span className={styles.label}>Наш адрес</span>
-                <p className={styles.value}>Москва, улица Корабельщиков, дом 69</p>
-              </div>
-            </article>
-
-            <article className={styles.card}>
-              <span className={styles.icon} aria-hidden="true">
-                <PhoneIcon width={20} height={20} />
-              </span>
-              <div>
-                <span className={styles.label}>Телефон</span>
-                <p className={styles.value}>
-                  <a href="tel:+79005553535">89005553535</a>
-                </p>
-              </div>
-            </article>
-
-            <article className={styles.card}>
-              <span className={styles.icon} aria-hidden="true">
-                <MailIcon width={20} height={20} />
-              </span>
-              <div>
-                <span className={styles.label}>Почта</span>
-                <p className={styles.value}>
-                  <a href="mailto:elbrus@yandex.ru">elbrus@yandex.ru</a>
-                </p>
-              </div>
-            </article>
-
-            <article className={styles.card}>
-              <span className={styles.icon} aria-hidden="true">
-                <ClockIcon width={20} height={20} />
-              </span>
-              <div>
-                <span className={styles.label}>Время работы</span>
-                <p className={styles.value}>Ежедневно с 10:00 до 22:00</p>
-              </div>
-            </article>
-
-            <div className={styles.socials}>
-              <span className={styles.label}>Мы в соцсетях</span>
-              <ul className={styles.socialList}>
-                {socials.map((social) => (
-                  <li key={social}>
-                    <a
-                      className={styles.socialLink}
-                      href="#"
-                      onClick={preventPlaceholder}
-                      title="Ссылка появится позже"
-                    >
-                      {social}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+          <dl className={styles.infoList}>
+            <div className={styles.infoRow}>
+              <dt>
+                <PinIcon width={17} height={17} />
+                Наш адрес:
+              </dt>
+              <dd>Москва, улица Корабельщиков, дом 69</dd>
             </div>
+            <div className={styles.infoRow}>
+              <dt>
+                <MailIcon width={17} height={17} />
+                Наша почта:
+              </dt>
+              <dd>
+                <a href="mailto:elbrus@yandex.ru">elbrus@yandex.ru</a>
+              </dd>
+            </div>
+          </dl>
+
+          <a
+            className={`btn btn--primary ${styles.bookBtn}`}
+            href="tel:+79005553535"
+            title="Позвоните, чтобы забронировать стол"
+          >
+            Забронировать стол
+          </a>
+
+          <div className={styles.phoneBlock}>
+            <a className={styles.phone} href="tel:+79005553535">
+              +7 (900) 555-35-35
+            </a>
+            <p className={styles.phoneNote}>Звоните или оставьте заявку</p>
+          </div>
+
+          <p className={styles.hours}>Ежедневно с 08:00 до 21:00</p>
+
+          <div className={styles.socials}>
+            <span className={styles.socialsLabel}>Мы в соц сетях:</span>
+            <ul className={styles.socialList}>
+              {socials.map(({ name, Icon }) => (
+                <li key={name}>
+                  <a
+                    className={styles.socialLink}
+                    href="#"
+                    onClick={preventPlaceholder}
+                    aria-label={name}
+                    title={`${name} — ссылка появится позже`}
+                  >
+                    <Icon width={19} height={19} />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

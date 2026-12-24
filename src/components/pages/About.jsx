@@ -16,7 +16,7 @@ export function About() {
         <div className={styles.grid}>
           <div className={styles.content}>
             <span className="section-eyebrow">О ресторане</span>
-            <h2 id="about-title" className="section-title">
+            <h2 id="about-title" className="bar-title">
               Наше кафе
             </h2>
             <p className={styles.text}>
@@ -39,7 +39,7 @@ export function About() {
               ))}
             </ul>
 
-            <a className="btn btn--primary" href="#cold">
+            <a className={`btn btn--primary ${styles.menuBtn}`} href="#cold">
               Посмотреть меню
             </a>
           </div>

@@ -19,6 +19,7 @@ import {
 import { useCart } from '../../store/cartStore'
 import { Button } from '../ui/Button'
 import { Checkbox } from '../ui/Checkbox'
+import { ClockIcon } from '../ui/Icons'
 import { Input } from '../ui/Input'
 import { RadioGroup } from '../ui/RadioGroup'
 import { SegmentedControl } from '../ui/SegmentedControl'
@@ -47,8 +48,8 @@ const FIELD_ORDER = [
 ]
 
 const PAYMENT_LABELS = {
-  [PAYMENT_METHODS.ONLINE]: 'Онлайн',
-  [PAYMENT_METHODS.CARD]: 'Картой курьеру',
+  [PAYMENT_METHODS.ONLINE]: 'Оплата онлайн',
+  [PAYMENT_METHODS.CARD]: 'Курьеру картой',
   [PAYMENT_METHODS.CASH]: 'Наличными',
 }
 
@@ -58,13 +59,9 @@ const DELIVERY_OPTIONS = [
 ]
 
 const PAYMENT_OPTIONS = [
-  {
-    value: PAYMENT_METHODS.ONLINE,
-    label: 'Онлайн',
-    hint: 'Оплата на сайте после подтверждения заказа',
-  },
-  { value: PAYMENT_METHODS.CARD, label: 'Картой курьеру', hint: 'Терминал у курьера' },
-  { value: PAYMENT_METHODS.CASH, label: 'Наличными', hint: 'Курьеру при получении' },
+  { value: PAYMENT_METHODS.ONLINE, label: 'Оплата онлайн' },
+  { value: PAYMENT_METHODS.CARD, label: 'Курьеру картой' },
+  { value: PAYMENT_METHODS.CASH, label: 'Наличными' },
 ]
 
 const TIME_OPTIONS = [
@@ -78,7 +75,7 @@ const TIME_OPTIONS = [
 
 const CALL_OPTIONS = [
   { value: CALL_MODES.NO_CALL, label: 'Не перезванивать' },
-  { value: CALL_MODES.CALL, label: 'Потребуется звонок' },
+  { value: CALL_MODES.CALL, label: 'Потребуется звонок оператора' },
 ]
 
 const makeOrderNumber = () => {
@@ -192,6 +189,7 @@ export function CheckoutPage() {
   const isDelivery = values.deliveryMethod === DELIVERY_METHODS.DELIVERY
   const isCash = values.payment === PAYMENT_METHODS.CASH
   const isScheduled = values.timeMode === TIME_MODES.SCHEDULED
+  const personsValue = Number.parseInt(values.persons, 10) || 1
 
   const updateField = (field, value) => {
     setValues((previous) => ({ ...previous, [field]: value }))
@@ -229,6 +227,12 @@ export function CheckoutPage() {
       delete next.scheduledTime
       return next
     })
+  }
+
+  const changePersons = (delta) => {
+    const current = Number.parseInt(values.persons, 10)
+    const base = Number.isInteger(current) && current >= 1 ? current : 1
+    updateField('persons', String(Math.max(1, base + delta)))
   }
 
   const handleSubmit = (event) => {
@@ -270,30 +274,18 @@ export function CheckoutPage() {
   return (
     <div className={`page ${styles.page}`}>
       <div className="container">
-        <div className="page-head">
-          <div>
-            <h1 className="page-title">Оформление заказа</h1>
-            <p className="page-lead">
-              Заполните контакты и выберите удобный способ получения. Поля со звёздочкой
-              обязательны.
-            </p>
-          </div>
+        <div className={styles.wrap}>
           <Link className={styles.backLink} to="/cart">
-            <span aria-hidden="true">←</span> Вернуться в корзину
+            <span aria-hidden="true">←</span> В корзину
           </Link>
-        </div>
 
-        <form className={styles.layout} onSubmit={handleSubmit} noValidate>
-          <div className={styles.formCol}>
+          <h1 className={`bar-title ${styles.pageTitle}`}>Оформление заказа</h1>
+
+          <form className={styles.form} onSubmit={handleSubmit} noValidate>
             <section className={styles.block} aria-labelledby="checkout-contacts-title">
-              <div className={styles.blockHead}>
-                <span className={styles.step} aria-hidden="true">
-                  01
-                </span>
-                <h2 id="checkout-contacts-title" className={styles.blockTitle}>
-                  Контактные данные
-                </h2>
-              </div>
+              <h2 id="checkout-contacts-title" className={styles.blockTitle}>
+                <span className={styles.stepNumber}>1.</span> Контактная информация
+              </h2>
 
               <div className={styles.twoCols}>
                 <Input
@@ -325,14 +317,9 @@ export function CheckoutPage() {
             </section>
 
             <section className={styles.block} aria-labelledby="checkout-delivery-title">
-              <div className={styles.blockHead}>
-                <span className={styles.step} aria-hidden="true">
-                  02
-                </span>
-                <h2 id="checkout-delivery-title" className={styles.blockTitle}>
-                  Получение заказа
-                </h2>
-              </div>
+              <h2 id="checkout-delivery-title" className={styles.blockTitle}>
+                <span className={styles.stepNumber}>2.</span> Доставка
+              </h2>
 
               <SegmentedControl
                 name="deliveryMethod"
@@ -343,69 +330,78 @@ export function CheckoutPage() {
               />
 
               {isDelivery ? (
-                <div className={styles.addressGroup}>
-                  <div className={styles.twoCols}>
+                <>
+                  <p className={styles.deliveryClock}>
+                    <ClockIcon width={17} height={17} />
+                    Доставим через {settings.deliveryMinutes} минут
+                  </p>
+
+                  <div className={styles.addressGroup}>
+                    <h3 className={styles.groupTitle}>Адрес доставки:</h3>
+
+                    <div className={styles.twoCols}>
+                      <Input
+                        id={FIELD_IDS.street}
+                        name="street"
+                        label="Укажите улицу"
+                        required
+                        autoComplete="address-line1"
+                        placeholder="Например, улица Корабельщиков"
+                        value={values.street}
+                        onChange={(event) => updateField('street', event.target.value)}
+                        error={errors.street}
+                      />
+                      <Input
+                        id={FIELD_IDS.house}
+                        name="house"
+                        label="Номер дома"
+                        required
+                        autoComplete="address-line2"
+                        placeholder="Например, 69"
+                        value={values.house}
+                        onChange={(event) => updateField('house', event.target.value)}
+                        error={errors.house}
+                      />
+                    </div>
+
+                    <div className={styles.threeCols}>
+                      <Input
+                        name="apartment"
+                        label="№ квартиры/офиса"
+                        inputMode="numeric"
+                        placeholder="Необязательно"
+                        value={values.apartment}
+                        onChange={(event) => updateField('apartment', event.target.value)}
+                      />
+                      <Input
+                        name="entrance"
+                        label="Подъезд"
+                        inputMode="numeric"
+                        placeholder="Необязательно"
+                        value={values.entrance}
+                        onChange={(event) => updateField('entrance', event.target.value)}
+                      />
+                      <Input
+                        name="floor"
+                        label="Этаж"
+                        inputMode="numeric"
+                        placeholder="Необязательно"
+                        value={values.floor}
+                        onChange={(event) => updateField('floor', event.target.value)}
+                      />
+                    </div>
+
                     <Input
-                      id={FIELD_IDS.street}
-                      name="street"
-                      label="Улица"
-                      required
-                      autoComplete="address-line1"
-                      placeholder="Например, улица Корабельщиков"
-                      value={values.street}
-                      onChange={(event) => updateField('street', event.target.value)}
-                      error={errors.street}
-                    />
-                    <Input
-                      id={FIELD_IDS.house}
-                      name="house"
-                      label="Номер дома"
-                      required
-                      autoComplete="address-line2"
-                      placeholder="Например, 69"
-                      value={values.house}
-                      onChange={(event) => updateField('house', event.target.value)}
-                      error={errors.house}
+                      name="comment"
+                      label="Комментарий"
+                      multiline
+                      rows={2}
+                      placeholder="Домофон, пожелания к заказу и другие детали"
+                      value={values.comment}
+                      onChange={(event) => updateField('comment', event.target.value)}
                     />
                   </div>
-
-                  <div className={styles.threeCols}>
-                    <Input
-                      name="apartment"
-                      label="Квартира"
-                      inputMode="numeric"
-                      placeholder="Необязательно"
-                      value={values.apartment}
-                      onChange={(event) => updateField('apartment', event.target.value)}
-                    />
-                    <Input
-                      name="entrance"
-                      label="Подъезд"
-                      inputMode="numeric"
-                      placeholder="Необязательно"
-                      value={values.entrance}
-                      onChange={(event) => updateField('entrance', event.target.value)}
-                    />
-                    <Input
-                      name="floor"
-                      label="Этаж"
-                      inputMode="numeric"
-                      placeholder="Необязательно"
-                      value={values.floor}
-                      onChange={(event) => updateField('floor', event.target.value)}
-                    />
-                  </div>
-
-                  <Input
-                    name="comment"
-                    label="Комментарий"
-                    multiline
-                    rows={3}
-                    placeholder="Домофон, пожелания к заказу и другие детали"
-                    value={values.comment}
-                    onChange={(event) => updateField('comment', event.target.value)}
-                  />
-                </div>
+                </>
               ) : (
                 <div className={styles.pickupNote}>
                   <strong>Самовывоз.</strong> Заберите заказ по адресу: Москва, улица
@@ -414,81 +410,12 @@ export function CheckoutPage() {
               )}
             </section>
 
-            <section className={styles.block} aria-labelledby="checkout-time-title">
-              <div className={styles.blockHead}>
-                <span className={styles.step} aria-hidden="true">
-                  03
-                </span>
-                <h2 id="checkout-time-title" className={styles.blockTitle}>
-                  Время и персоны
-                </h2>
-              </div>
-
-              <div className={styles.twoCols}>
-                <div className={styles.stack}>
-                  <RadioGroup
-                    name="timeMode"
-                    legend="Время"
-                    value={values.timeMode}
-                    onChange={updateTimeMode}
-                    options={TIME_OPTIONS}
-                  />
-
-                  {isScheduled ? (
-                    <Input
-                      id={FIELD_IDS.scheduledTime}
-                      name="scheduledTime"
-                      label="Ко времени"
-                      required
-                      type="time"
-                      min="10:00"
-                      max="21:00"
-                      value={values.scheduledTime}
-                      onChange={(event) => updateField('scheduledTime', event.target.value)}
-                      error={errors.scheduledTime}
-                      hint={errors.scheduledTime ? undefined : 'Доступно с 10:00 до 21:00'}
-                    />
-                  ) : null}
-                </div>
-
-                <div className={styles.stack}>
-                  <Input
-                    id={FIELD_IDS.persons}
-                    name="persons"
-                    label="Число персон"
-                    required
-                    type="number"
-                    min="1"
-                    step="1"
-                    inputMode="numeric"
-                    value={values.persons}
-                    onChange={(event) => updateField('persons', event.target.value)}
-                    error={errors.persons}
-                    hint={errors.persons ? undefined : 'От 1 персоны'}
-                  />
-
-                  <RadioGroup
-                    name="callMode"
-                    legend="Звонок оператора"
-                    value={values.callMode}
-                    onChange={(value) => updateField('callMode', value)}
-                    options={CALL_OPTIONS}
-                  />
-                </div>
-              </div>
-            </section>
-
             <section className={styles.block} aria-labelledby="checkout-payment-title">
-              <div className={styles.blockHead}>
-                <span className={styles.step} aria-hidden="true">
-                  04
-                </span>
-                <h2 id="checkout-payment-title" className={styles.blockTitle}>
-                  Оплата
-                </h2>
-              </div>
+              <h2 id="checkout-payment-title" className={styles.blockTitle}>
+                <span className={styles.stepNumber}>3.</span> Оплатить
+              </h2>
 
-              <RadioGroup
+              <SegmentedControl
                 name="payment"
                 legend="Способ оплаты"
                 value={values.payment}
@@ -520,64 +447,144 @@ export function CheckoutPage() {
               ) : null}
             </section>
 
-            <section className={styles.block} aria-labelledby="checkout-confirm-title">
-              <div className={styles.blockHead}>
-                <span className={styles.step} aria-hidden="true">
-                  05
-                </span>
-                <h2 id="checkout-confirm-title" className={styles.blockTitle}>
-                  Подтверждение
-                </h2>
+            <section className={styles.block} aria-labelledby="checkout-time-title">
+              <h2 id="checkout-time-title" className={styles.blockTitle}>
+                <span className={styles.stepNumber}>4.</span> Когда доставить
+              </h2>
+
+              <div className={styles.twoCols}>
+                <div className={styles.stack}>
+                  <RadioGroup
+                    name="timeMode"
+                    legend="Время доставки"
+                    value={values.timeMode}
+                    onChange={updateTimeMode}
+                    options={TIME_OPTIONS}
+                  />
+
+                  {isScheduled ? (
+                    <Input
+                      id={FIELD_IDS.scheduledTime}
+                      name="scheduledTime"
+                      label="Укажите время"
+                      required
+                      type="time"
+                      min="10:00"
+                      max="21:00"
+                      value={values.scheduledTime}
+                      onChange={(event) => updateField('scheduledTime', event.target.value)}
+                      error={errors.scheduledTime}
+                      hint={errors.scheduledTime ? undefined : 'Доступно с 10:00 до 21:00'}
+                    />
+                  ) : null}
+                </div>
+
+                <div className={styles.stack}>
+                  <div className={styles.personsField}>
+                    <label className={styles.personsLabel} htmlFor={FIELD_IDS.persons}>
+                      Кол-во персон
+                    </label>
+                    <div className={styles.personsControl}>
+                      <button
+                        type="button"
+                        className={styles.personsBtn}
+                        onClick={() => changePersons(-1)}
+                        disabled={personsValue <= 1}
+                        aria-label="Уменьшить количество персон"
+                      >
+                        <span aria-hidden="true">−</span>
+                      </button>
+                      <input
+                        id={FIELD_IDS.persons}
+                        name="persons"
+                        className={styles.personsInput}
+                        type="number"
+                        min="1"
+                        step="1"
+                        inputMode="numeric"
+                        value={values.persons}
+                        onChange={(event) => updateField('persons', event.target.value)}
+                        aria-invalid={errors.persons ? 'true' : undefined}
+                        aria-describedby={errors.persons ? `${FIELD_IDS.persons}-error` : undefined}
+                      />
+                      <button
+                        type="button"
+                        className={styles.personsBtn}
+                        onClick={() => changePersons(1)}
+                        aria-label="Увеличить количество персон"
+                      >
+                        <span aria-hidden="true">+</span>
+                      </button>
+                    </div>
+                    {errors.persons ? (
+                      <p
+                        id={`${FIELD_IDS.persons}-error`}
+                        className={styles.fieldError}
+                        role="alert"
+                      >
+                        {errors.persons}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  <RadioGroup
+                    name="callMode"
+                    legend="Звонок оператора"
+                    value={values.callMode}
+                    onChange={(value) => updateField('callMode', value)}
+                    options={CALL_OPTIONS}
+                  />
+                </div>
+              </div>
+            </section>
+
+            <section className={styles.submitBar} aria-label="Подтверждение заказа">
+              <div className={styles.consentRow}>
+                <Checkbox
+                  id={FIELD_IDS.consent}
+                  name="consent"
+                  checked={values.consent}
+                  onChange={(checked) => updateField('consent', checked)}
+                  error={errors.consent}
+                  label="Я согласен на обработку персональных данных"
+                />
+                <a
+                  className={styles.privacyLink}
+                  href="#"
+                  onClick={(event) => event.preventDefault()}
+                  title="Политика конфиденциальности появится позже"
+                >
+                  Политика конфиденциальности
+                </a>
               </div>
 
-              <Checkbox
-                id={FIELD_IDS.consent}
-                name="consent"
-                checked={values.consent}
-                onChange={(checked) => updateField('consent', checked)}
-                error={errors.consent}
-                label="Я согласен на обработку персональных данных и подтверждаю, что ознакомился с условиями заказа"
-              />
+              <div className={styles.submitRow}>
+                <div className={styles.totalBlock}>
+                  <span className={styles.totalLabel}>Итого:</span>
+                  <strong className={styles.totalValue}>{formatPrice(totalPrice)}</strong>
+                  <span className={styles.totalMeta}>
+                    в корзине {formatItemsCount(totalCount)}
+                  </span>
+                </div>
+
+                <Button
+                  type="submit"
+                  size="lg"
+                  className={styles.submitBtn}
+                  disabled={!values.consent}
+                >
+                  Оформить заказ
+                </Button>
+              </div>
+
               {!values.consent ? (
-                <p className={styles.consentHint}>
-                  Без согласия оформить заказ нельзя — кнопка станет активной после отметки.
+                <p className={styles.disabledHint}>
+                  Отметьте согласие на обработку данных, чтобы продолжить
                 </p>
               ) : null}
             </section>
-          </div>
-
-          <aside className={styles.summary} aria-label="Ваш заказ">
-            <h2 className={styles.summaryTitle}>Ваш заказ</h2>
-
-            <ul className={styles.orderLines}>
-              {items.map(({ productId, product, qty, lineTotal }) => (
-                <li key={productId} className={styles.orderLine}>
-                  <div className={styles.orderLineInfo}>
-                    <span className={styles.orderLineTitle}>{product.title}</span>
-                    <span className={styles.orderLineQty}>{qty} шт.</span>
-                  </div>
-                  <span className={styles.orderLinePrice}>{formatPrice(lineTotal)}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className={styles.totalRow}>
-              <span>Итого</span>
-              <strong>{formatPrice(totalPrice)}</strong>
-            </div>
-            <p className={styles.countNote}>в корзине {formatItemsCount(totalCount)}</p>
-
-            <Button type="submit" size="lg" block disabled={!values.consent}>
-              Оформить заказ
-            </Button>
-
-            {!values.consent ? (
-              <p className={styles.disabledHint}>
-                Отметьте согласие на обработку данных, чтобы продолжить
-              </p>
-            ) : null}
-          </aside>
-        </form>
+          </form>
+        </div>
       </div>
     </div>
   )

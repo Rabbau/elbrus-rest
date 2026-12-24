@@ -4,6 +4,7 @@ import { formatPrice, formatWeight } from '../../lib/format'
 import { useCart } from '../../store/cartStore'
 import { ProductCard } from '../catalog/ProductCard'
 import { Button } from '../ui/Button'
+import { CartIcon } from '../ui/Icons'
 import { Stepper } from '../ui/Stepper'
 import { NotFoundPage } from './NotFoundPage'
 import styles from './ProductPage.module.css'
@@ -58,72 +59,68 @@ export function ProductPage() {
             <span className={styles.category}>{categoryTitle(product.categoryId)}</span>
             <h1 className={styles.title}>{product.title}</h1>
             <p className={styles.description}>{product.description}</p>
-
-            <div className={styles.meta}>
-              <div className={styles.metaItem}>
-                <span className={styles.metaLabel}>Вес</span>
-                <span className={styles.metaValue}>{formatWeight(product.weightG)}</span>
-              </div>
-              <div className={styles.metaItem}>
-                <span className={styles.metaLabel}>Цена</span>
-                <span className={styles.metaValue}>{formatPrice(product.price)}</span>
-              </div>
-            </div>
-
-            {nutrition ? (
-              <section className={styles.nutrition} aria-labelledby="nutrition-title">
-                <h2 id="nutrition-title" className={styles.nutritionTitle}>
-                  Пищевая ценность
-                </h2>
-                <dl className={styles.nutritionGrid}>
-                  <div className={styles.nutritionItem}>
-                    <dt>Белки</dt>
-                    <dd>{nutrition.protein} г</dd>
-                  </div>
-                  <div className={styles.nutritionItem}>
-                    <dt>Жиры</dt>
-                    <dd>{nutrition.fat} г</dd>
-                  </div>
-                  <div className={styles.nutritionItem}>
-                    <dt>Углеводы</dt>
-                    <dd>{nutrition.carbs} г</dd>
-                  </div>
-                  <div className={styles.nutritionItem}>
-                    <dt>Калорийность</dt>
-                    <dd>{nutrition.kcal} ккал</dd>
-                  </div>
-                </dl>
-              </section>
-            ) : null}
+            <p className={styles.weightLine}>
+              <span className={styles.weightLabel}>Вес:</span> {formatWeight(product.weightG)}
+            </p>
 
             <div className={styles.buy}>
+              <span className={styles.price}>{formatPrice(product.price)}</span>
               {qty === 0 ? (
-                <Button size="lg" onClick={() => add(product.id)} aria-label={`Добавить в корзину: ${product.title}`}>
+                <Button
+                  size="lg"
+                  className={styles.cartBtn}
+                  onClick={() => add(product.id)}
+                  aria-label={`Добавить в корзину: ${product.title}`}
+                >
+                  <CartIcon width={19} height={19} />
                   В корзину
                 </Button>
               ) : (
                 <Stepper
+                  variant="round"
                   size="lg"
                   value={qty}
                   onDecrement={() => decrement(product.id)}
                   onIncrement={() => add(product.id)}
-                  center={formatPrice(product.price)}
-                  badge={qty}
+                  center={`${qty} шт.`}
                   ariaLabel={`Количество блюда «${product.title}»`}
                 />
               )}
-              <span className={styles.buyNote}>
-                {qty === 0
-                  ? 'Добавьте блюдо в корзину, чтобы оформить заказ'
-                  : `В корзине: ${qty} шт.`}
-              </span>
             </div>
+
+            <section className={styles.nutritionSection} aria-labelledby="nutrition-title">
+              <h2 id="nutrition-title" className="visually-hidden">
+                Пищевая ценность и вес
+              </h2>
+              <dl className={styles.nutritionRow}>
+                <div className={styles.nutritionItem}>
+                  <dt>Белки</dt>
+                  <dd>{nutrition ? `${nutrition.protein} г` : '—'}</dd>
+                </div>
+                <div className={styles.nutritionItem}>
+                  <dt>Жиры</dt>
+                  <dd>{nutrition ? `${nutrition.fat} г` : '—'}</dd>
+                </div>
+                <div className={styles.nutritionItem}>
+                  <dt>Углеводы</dt>
+                  <dd>{nutrition ? `${nutrition.carbs} г` : '—'}</dd>
+                </div>
+                <div className={styles.nutritionItem}>
+                  <dt>Ккал</dt>
+                  <dd>{nutrition ? nutrition.kcal : '—'}</dd>
+                </div>
+                <div className={styles.nutritionItem}>
+                  <dt>Вес</dt>
+                  <dd>{formatWeight(product.weightG)}</dd>
+                </div>
+              </dl>
+            </section>
           </div>
         </article>
 
         <section className={styles.related} aria-labelledby="related-title">
           <div className={styles.relatedHead}>
-            <h2 id="related-title" className={styles.relatedTitle}>
+            <h2 id="related-title" className="bar-title">
               С этим товаром покупают
             </h2>
             <Link className={styles.allLink} to="/#cold">

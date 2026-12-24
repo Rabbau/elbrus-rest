@@ -48,18 +48,14 @@ function CartContent() {
     <>
       <div className={`page ${styles.page}`}>
         <div className="container">
-          <div className="page-head">
-            <div>
-              <h1 className="page-title">Корзина</h1>
-              <p className="page-lead">
-                Проверьте состав заказа. Количество можно изменить прямо здесь — итог
-                пересчитается сразу.
-              </p>
-            </div>
+          <Link className={styles.backLink} to="/#cold">
+            <span aria-hidden="true">←</span> К выбору блюда
+          </Link>
+
+          <div className={styles.head}>
+            <h1 className="bar-title">Корзина</h1>
             {totalCount > 0 ? (
-              <Link className={styles.backToMenu} to="/#cold">
-                <span aria-hidden="true">←</span> Продолжить выбор блюд
-              </Link>
+              <span className={styles.count}>в корзине {formatItemsCount(totalCount)}</span>
             ) : null}
           </div>
 
@@ -67,8 +63,8 @@ function CartContent() {
             <section className={styles.emptyState} aria-label="Пустая корзина">
               <h2 className={styles.emptyTitle}>В корзине пока пусто</h2>
               <p className={styles.emptyText}>
-                Загляните в меню: там холодные и горячие закуски, супы, блюда на гриле и
-                напитки. Добавьте то, что нравится, и возвращайтесь к оформлению.
+                Загляните в меню: там холодные и горячие закуски, супы, блюда на гриле и напитки.
+                Добавьте то, что нравится, и возвращайтесь к оформлению.
               </p>
               <Button size="lg" onClick={goToMenu}>
                 Перейти в меню
@@ -76,122 +72,93 @@ function CartContent() {
             </section>
           ) : (
             <>
-              <div className={styles.layout}>
-                <section className={styles.itemsColumn} aria-label="Блюда в корзине">
-                  <div className={styles.itemsHead} aria-hidden="true">
-                    <span>Блюдо</span>
-                    <span>Количество и стоимость</span>
-                  </div>
+              <ul className={styles.items} aria-label="Блюда в корзине">
+                {items.map(({ productId, product, qty, lineTotal }) => (
+                  <li key={productId} className={styles.item}>
+                    <Link
+                      to={`/product/${productId}`}
+                      className={styles.imageLink}
+                      aria-label={`Открыть карточку блюда «${product.title}»`}
+                    >
+                      <img
+                        className={styles.image}
+                        src={product.image}
+                        alt={product.title}
+                        width="800"
+                        height="600"
+                      />
+                    </Link>
 
-                  <ul className={styles.items}>
-                    {items.map(({ productId, product, qty, lineTotal }) => (
-                      <li key={productId} className={styles.item}>
-                        <Link
-                          to={`/product/${productId}`}
-                          className={styles.imageLink}
-                          aria-label={`Открыть карточку блюда «${product.title}»`}
-                        >
-                          <img
-                            className={styles.image}
-                            src={product.image}
-                            alt={product.title}
-                            width="800"
-                            height="600"
-                          />
-                        </Link>
+                    <div className={styles.info}>
+                      <Link to={`/product/${productId}`} className={styles.itemTitle}>
+                        {product.title}
+                      </Link>
+                      <p className={styles.itemDescription}>{product.description}</p>
+                      <p className={styles.itemMeta}>
+                        {formatWeight(product.weightG)} · {formatPrice(product.price)} за шт.
+                      </p>
+                    </div>
 
-                        <div className={styles.info}>
-                          <Link to={`/product/${productId}`} className={styles.itemTitle}>
-                            {product.title}
-                          </Link>
-                          <p className={styles.itemMeta}>
-                            {formatWeight(product.weightG)} · {formatPrice(product.price)} за шт.
-                          </p>
-                          <p className={styles.itemDescription}>{product.description}</p>
-                          <button
-                            type="button"
-                            className={styles.remove}
-                            onClick={() => handleRemove(productId, qty)}
-                            aria-label={`Удалить «${product.title}» из корзины`}
-                          >
-                            Удалить
-                          </button>
-                        </div>
+                    <div className={styles.controls}>
+                      <Stepper
+                        variant="round"
+                        size="sm"
+                        value={qty}
+                        onDecrement={() => handleDecrement(productId, qty)}
+                        onIncrement={() => add(productId)}
+                        ariaLabel={`Количество блюда «${product.title}»`}
+                      />
+                      <span className={styles.lineTotal}>{formatPrice(lineTotal)}</span>
+                      <button
+                        type="button"
+                        className={styles.remove}
+                        onClick={() => handleRemove(productId, qty)}
+                        aria-label={`Удалить «${product.title}» из корзины`}
+                      >
+                        <span aria-hidden="true">×</span>
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
 
-                        <div className={styles.controls}>
-                          <Stepper
-                            value={qty}
-                            onDecrement={() => handleDecrement(productId, qty)}
-                            onIncrement={() => add(productId)}
-                            ariaLabel={`Количество блюда «${product.title}»`}
-                          />
-                          <span className={styles.lineTotal}>{formatPrice(lineTotal)}</span>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
+              <aside className={styles.summary} aria-label="Итог заказа">
+                <div className={styles.totalRow}>
+                  <span>Итого:</span>
+                  <strong>{formatPrice(totalPrice)}</strong>
+                </div>
 
-                <aside className={styles.summary} aria-label="Итог заказа">
-                  <h2 className={styles.summaryTitle}>Ваш заказ</h2>
+                {settings.freeDeliveryFrom > 0 ? (
+                  <p className={styles.deliveryNote}>
+                    {remainingForFreeDelivery > 0
+                      ? `До бесплатной доставки не хватает: ${formatPrice(remainingForFreeDelivery)}`
+                      : 'Доставка бесплатная'}
+                  </p>
+                ) : null}
 
-                  <div className={styles.summaryRow}>
-                    <span>Товары</span>
-                    <span>{formatPrice(totalPrice)}</span>
-                  </div>
+                <p className={styles.minOrderNote}>
+                  Минимальная сумма заказа:{' '}
+                  {settings.minOrder > 0 ? formatPrice(settings.minOrder) : 'не установлена'}
+                </p>
 
-                  {settings.freeDeliveryFrom > 0 ? (
-                    <p className={styles.deliveryNote}>
-                      {remainingForFreeDelivery > 0 ? (
-                        <>
-                          До бесплатной доставки осталось{' '}
-                          <strong>{formatPrice(remainingForFreeDelivery)}</strong>
-                        </>
-                      ) : (
-                        <>Доставка бесплатная</>
-                      )}
-                    </p>
-                  ) : null}
+                {belowMinOrder ? (
+                  <p className={styles.minOrderError} role="alert">
+                    Минимальный заказ — {formatPrice(settings.minOrder)}. Добавьте блюд ещё на{' '}
+                    {formatPrice(settings.minOrder - totalPrice)}.
+                  </p>
+                ) : null}
 
-                  <div className={styles.totalRow}>
-                    <span>Итого</span>
-                    <strong>{formatPrice(totalPrice)}</strong>
-                  </div>
-
-                  <p className={styles.countNote}>в корзине {formatItemsCount(totalCount)}</p>
-
-                  {belowMinOrder ? (
-                    <p className={styles.minOrderError} role="alert">
-                      Минимальный заказ — {formatPrice(settings.minOrder)}. Добавьте блюд
-                      ещё на {formatPrice(settings.minOrder - totalPrice)}.
-                    </p>
-                  ) : null}
-
-                  <Button
-                    size="lg"
-                    block
-                    onClick={() => navigate('/checkout')}
-                    disabled={belowMinOrder}
-                  >
+                <div className={styles.summaryActions}>
+                  <Button size="lg" onClick={() => navigate('/checkout')} disabled={belowMinOrder}>
                     Оформить заказ
                   </Button>
-
-                  <p className={styles.summaryHint}>
-                    Способ получения, адрес и оплату выберете на следующем шаге
-                  </p>
-                </aside>
-              </div>
+                </div>
+              </aside>
 
               <section className={styles.addons} aria-labelledby="addons-title">
-                <div className={styles.addonsHead}>
-                  <div>
-                    <span className="section-eyebrow">Приятное дополнение</span>
-                    <h2 id="addons-title" className={styles.addonsTitle}>
-                      Добавить к заказу
-                    </h2>
-                  </div>
-                  <span className={styles.addonsNote}>Напитки к вашему столу</span>
-                </div>
+                <h2 id="addons-title" className={`bar-title ${styles.addonsTitle}`}>
+                  Добавить к заказу
+                </h2>
                 <Carousel ariaLabel="Напитки, которые можно добавить к заказу">
                   {addons.map((product) => (
                     <ProductCard key={product.id} product={product} />

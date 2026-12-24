@@ -11,7 +11,7 @@ import {
   settings,
 } from './menu'
 
-const imageFiles = import.meta.glob('/public/images/*.svg')
+const imageFiles = import.meta.glob('/public/images/*.{svg,png}')
 
 const CATEGORY_IDS = [
   'cold',

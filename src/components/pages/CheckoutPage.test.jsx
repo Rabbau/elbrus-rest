@@ -54,9 +54,9 @@ describe('CheckoutPage', () => {
     seedCart()
     renderCheckout()
 
-    expect(screen.getByLabelText(/^Улица/)).toBeInTheDocument()
+    expect(screen.getByLabelText(/^Укажите улицу/)).toBeInTheDocument()
     await user.click(screen.getByRole('radio', { name: 'Самовывоз' }))
-    expect(screen.queryByLabelText(/^Улица/)).not.toBeInTheDocument()
+    expect(screen.queryByLabelText(/^Укажите улицу/)).not.toBeInTheDocument()
     expect(screen.queryByLabelText(/^Номер дома/)).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('radio', { name: /Наличными/ }))
@@ -64,7 +64,7 @@ describe('CheckoutPage', () => {
 
     await user.click(screen.getByRole('radio', { name: /^Ко времени/ }))
     expect(
-      screen.getByLabelText(/^Ко времени/, { selector: 'input[type="time"]' }),
+      screen.getByLabelText(/^Укажите время/, { selector: 'input[type="time"]' }),
     ).toBeInTheDocument()
   })
 
@@ -77,7 +77,7 @@ describe('CheckoutPage', () => {
     await user.type(screen.getByLabelText(/^Телефон/), '9005553535')
     expect(screen.getByLabelText(/^Телефон/)).toHaveValue('+7 (900) 555-35-35')
 
-    await user.type(screen.getByLabelText(/^Улица/), 'улица Корабельщиков')
+    await user.type(screen.getByLabelText(/^Укажите улицу/), 'улица Корабельщиков')
     await user.type(screen.getByLabelText(/^Номер дома/), '69')
     await user.click(screen.getByRole('checkbox'))
     await user.click(screen.getByRole('button', { name: 'Оформить заказ' }))
@@ -96,10 +96,10 @@ describe('CheckoutPage', () => {
 
     await user.type(screen.getByLabelText(/^Имя/), 'Алексей')
     await user.type(screen.getByLabelText(/^Телефон/), '900555')
-    await user.type(screen.getByLabelText(/^Улица/), 'улица Корабельщиков')
+    await user.type(screen.getByLabelText(/^Укажите улицу/), 'улица Корабельщиков')
     await user.type(screen.getByLabelText(/^Номер дома/), '69')
     await user.click(screen.getByRole('radio', { name: /^Ко времени/ }))
-    const timeInput = screen.getByLabelText(/^Ко времени/, {
+    const timeInput = screen.getByLabelText(/^Укажите время/, {
       selector: 'input[type="time"]',
     })
     await user.type(timeInput, '09:00')

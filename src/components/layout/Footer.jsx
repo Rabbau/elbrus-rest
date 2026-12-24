@@ -1,10 +1,22 @@
 import { Link } from 'react-router-dom'
 import { settings } from '../../data/menu'
+import { formatPrice } from '../../lib/format'
 import styles from './Footer.module.css'
 
-const scrollToTop = () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' })
-}
+const preventPlaceholder = (event) => event.preventDefault()
+
+const navLinks = [
+  { label: 'О ресторане', to: '/#about' },
+  { label: 'Условия доставки', to: '/delivery' },
+  { label: 'Возврат товара', placeholder: true },
+  { label: 'Акции', placeholder: true },
+]
+
+const legalLinks = [
+  'Пользовательское соглашение',
+  'Карта сайта',
+  'Политика конфиденциальности',
+]
 
 export function Footer() {
   return (
@@ -21,51 +33,50 @@ export function Footer() {
             </p>
             <p className={styles.brandNote}>
               Доставка в среднем за {settings.deliveryMinutes} минут · бесплатно от{' '}
-              {settings.freeDeliveryFrom} ₽
+              {formatPrice(settings.freeDeliveryFrom)}
             </p>
           </div>
 
-          <nav className={styles.column} aria-label="Разделы сайта">
-            <h2 className={styles.heading}>Разделы</h2>
-            <ul className={styles.links}>
-              <li>
-                <Link to="/#cold">Меню</Link>
-              </li>
-              <li>
-                <Link to="/#about">О ресторане</Link>
-              </li>
-              <li>
-                <Link to="/delivery">Доставка</Link>
-              </li>
-              <li>
-                <Link to="/#contacts">Контакты</Link>
-              </li>
-              <li>
-                <Link to="/cart">Корзина</Link>
-              </li>
+          <nav className={styles.nav} aria-label="Разделы сайта">
+            <ul className={styles.navList}>
+              {navLinks.map((item) => (
+                <li key={item.label}>
+                  {item.to ? (
+                    <Link className={styles.navLink} to={item.to}>
+                      {item.label}
+                    </Link>
+                  ) : (
+                    <a
+                      className={styles.navLink}
+                      href="#"
+                      onClick={preventPlaceholder}
+                      title="Раздел появится позже"
+                    >
+                      {item.label}
+                    </a>
+                  )}
+                </li>
+              ))}
             </ul>
           </nav>
-
-          <div className={styles.column}>
-            <h2 className={styles.heading}>Контакты</h2>
-            <ul className={styles.contactList}>
-              <li>
-                <a href="tel:+79005553535">89005553535</a>
-              </li>
-              <li>
-                <a href="mailto:elbrus@yandex.ru">elbrus@yandex.ru</a>
-              </li>
-              <li>Москва, улица Корабельщиков, дом 69</li>
-              <li>Ежедневно с 10:00 до 22:00</li>
-            </ul>
-          </div>
         </div>
 
         <div className={styles.bottom}>
           <p className={styles.copy}>© 2026 LOGOS. Все права защищены.</p>
-          <button className={styles.upBtn} type="button" onClick={scrollToTop}>
-            Наверх <span aria-hidden="true">↑</span>
-          </button>
+          <ul className={styles.legalList}>
+            {legalLinks.map((label) => (
+              <li key={label}>
+                <a
+                  className={styles.legalLink}
+                  href="#"
+                  onClick={preventPlaceholder}
+                  title="Документ появится позже"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

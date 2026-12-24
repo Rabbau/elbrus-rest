@@ -8,16 +8,18 @@ export function Stepper({
   badge,
   max = 99,
   size = 'md',
+  variant = 'pill',
   decrementLabel = 'Уменьшить количество',
   incrementLabel = 'Увеличить количество',
   ariaLabel,
   className = '',
 }) {
   const isMax = value >= max
+  const variantClass = variant === 'round' ? styles.round : styles.pill
 
   return (
     <div
-      className={`${styles.stepper} ${styles[size]} ${className}`.trim()}
+      className={`${styles.stepper} ${variantClass} ${styles[size]} ${className}`.trim()}
       role="group"
       aria-label={ariaLabel}
     >

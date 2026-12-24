@@ -1,24 +1,23 @@
 .accordion {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .item {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
   overflow: hidden;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  border-radius: 14px;
+  background: var(--accent);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+  transition: background-color 0.2s ease;
 }
 
 .item:hover {
-  border-color: var(--line-strong);
+  background: var(--accent-hover);
 }
 
 .itemOpen {
-  border-color: rgba(255, 255, 255, 0.2);
-  background: #504c4a;
+  background: var(--accent-deep);
 }
 
 .heading {
@@ -30,11 +29,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
   width: 100%;
   min-height: 62px;
   padding: 16px 22px;
-  color: var(--text);
+  color: #fff;
   font-size: 17px;
   font-weight: 500;
   line-height: 1.35;
@@ -43,48 +42,30 @@
 }
 
 .trigger:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.triggerText {
+  min-width: 0;
 }
 
 .chevron {
-  position: relative;
   flex-shrink: 0;
-  width: 22px;
-  height: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 50%;
-  transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-.chevron::before,
-.chevron::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
   width: 9px;
-  height: 1.5px;
-  border-radius: 2px;
-  background: currentColor;
-  transform: translate(-50%, -50%);
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-.chevron::after {
-  transform: translate(-50%, -50%) rotate(90deg);
+  height: 9px;
+  margin-right: 4px;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(45deg);
+  transition: transform 0.22s ease;
 }
 
 .itemOpen .chevron {
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
-.itemOpen .chevron::after {
-  opacity: 0;
+  transform: rotate(-135deg);
 }
 
 .panel {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .panel[hidden] {
@@ -92,14 +73,25 @@
 }
 
 .panelInner {
-  padding: 18px 22px 22px;
-  color: var(--text-muted);
+  padding: 16px 22px 22px;
+  color: rgba(255, 255, 255, 0.92);
   font-size: 15px;
   line-height: 1.65;
 }
 
 .panelInner p + p {
   margin-top: 10px;
+}
+
+.panelInner a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity 0.18s ease;
+}
+
+.panelInner a:hover {
+  opacity: 0.82;
 }
 
 .panelInner ul {
@@ -122,18 +114,22 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent-hover);
+  background: rgba(255, 255, 255, 0.75);
 }
 
 @media (max-width: 560px) {
+  .accordion {
+    gap: 10px;
+  }
+
   .trigger {
     min-height: 56px;
-    padding: 14px 16px;
+    padding: 14px 18px;
     font-size: 15.5px;
   }
 
   .panelInner {
-    padding: 14px 16px 18px;
+    padding: 14px 18px 18px;
     font-size: 14px;
   }
 }

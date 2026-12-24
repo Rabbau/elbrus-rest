@@ -11,7 +11,7 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(',')
 
-export function Modal({ open, onClose, title, children, footer }) {
+export function Modal({ open, onClose, title, children, footer, icon, centered = false }) {
   const dialogRef = useRef(null)
   const onCloseRef = useRef(onClose)
   const titleId = useId()
@@ -80,6 +80,17 @@ export function Modal({ open, onClose, title, children, footer }) {
 
   if (!open) return null
 
+  const closeButton = (
+    <button
+      type="button"
+      className={`${styles.close} ${centered ? styles.closeCorner : ''}`}
+      onClick={onClose}
+      aria-label="Закрыть модальное окно"
+    >
+      <span aria-hidden="true">×</span>
+    </button>
+  )
+
   return createPortal(
     <div
       className={styles.overlay}
@@ -89,28 +100,32 @@ export function Modal({ open, onClose, title, children, footer }) {
     >
       <div
         ref={dialogRef}
-        className={styles.dialog}
+        className={`${styles.dialog} ${centered ? styles.dialogCentered : ''}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
       >
-        <div className={styles.header}>
+        {centered ? closeButton : null}
+
+        <div className={`${styles.header} ${centered ? styles.headerCentered : ''}`}>
+          {icon ? (
+            <span className={styles.icon} aria-hidden="true">
+              {icon}
+            </span>
+          ) : null}
           <h2 id={titleId} className={styles.title}>
             {title}
           </h2>
-          <button
-            type="button"
-            className={styles.close}
-            onClick={onClose}
-            aria-label="Закрыть модальное окно"
-          >
-            <span aria-hidden="true">×</span>
-          </button>
+          {centered ? null : closeButton}
         </div>
 
-        <div className={styles.body}>{children}</div>
-        {footer ? <div className={styles.footer}>{footer}</div> : null}
+        {children ? <div className={styles.body}>{children}</div> : null}
+        {footer ? (
+          <div className={`${styles.footer} ${centered ? styles.footerCentered : ''}`}>
+            {footer}
+          </div>
+        ) : null}
       </div>
     </div>,
     document.body,

@@ -110,3 +110,73 @@ export function UsersIcon(props) {
     </svg>
   )
 }
+
+export function CartIcon(props) {
+  return (
+    <svg {...baseProps} {...props}>
+      <path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h7.8a1.6 1.6 0 0 0 1.6-1.2L20 8H6" />
+      <circle cx="9.5" cy="19.5" r="1.3" fill="currentColor" stroke="none" />
+      <circle cx="16.5" cy="19.5" r="1.3" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
+
+export function SearchIcon(props) {
+  return (
+    <svg {...baseProps} {...props}>
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="m16 16 4.5 4.5" />
+    </svg>
+  )
+}
+
+export function UpArrowIcon(props) {
+  return (
+    <svg {...baseProps} {...props}>
+      <path d="M12 19V5" />
+      <path d="m5.5 11.5 6.5-6.5 6.5 6.5" />
+    </svg>
+  )
+}
+
+const solidProps = {
+  width: 20,
+  height: 20,
+  viewBox: '0 0 24 24',
+  fill: 'currentColor',
+  stroke: 'none',
+  'aria-hidden': true,
+  focusable: 'false',
+}
+
+export function VkIcon(props) {
+  return (
+    <svg {...solidProps} {...props}>
+      <path d="M12.8 16.7c-5.1 0-8-3.5-8.1-9.3h2.5c.1 4.2 2 6 3.5 6.4V7.4h2.4v3.7c1.4-.2 2.9-1.7 3.4-3.7h2.4c-.4 2.5-2 4.1-3.1 4.8 1.1.5 2.9 1.9 3.6 4.5h-2.7c-.5-1.7-1.9-3-3.5-3.2v3.2h-.4Z" />
+    </svg>
+  )
+}
+
+export function TelegramIcon(props) {
+  return (
+    <svg {...solidProps} {...props}>
+      <path d="M21 4.3 3.1 11.1c-.9.4-.9.9-.2 1.1l4.4 1.4 1.7 5c.2.6.4.8 1 .8.5 0 .8-.3 1.1-.6l2.1-2 4.4 3.2c.8.4 1.3.2 1.5-.7l2.8-13.4c.2-.9-.4-1.5-1.9-.6Zm-3.6 3.2-7.6 6.8-.3 3.2-1.2-3.6 9.1-6.4Z" />
+    </svg>
+  )
+}
+
+export function WhatsAppIcon(props) {
+  return (
+    <svg {...solidProps} {...props}>
+      <path d="M12 3.4a8.5 8.5 0 0 0-7.3 12.8L3.5 20.6l4.5-1.2A8.5 8.5 0 1 0 12 3.4Zm0 1.7a6.8 6.8 0 0 1 5.7 10.5l-.2.3.7 2.6-2.7-.7-.3.2A6.8 6.8 0 1 1 12 5.1Zm-2.7 3.2c-.2 0-.5.1-.7.3-.3.3-.9.8-.9 1.9s.9 2.1 1 2.3c.1.2 1.8 2.7 4.2 3.7 2 .8 2.4.6 2.9.6.4 0 1.4-.6 1.6-1.2.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.5-.3l-1.5-.7c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.3-.1-1.2-.4-2.3-1.3-.8-.7-1.4-1.6-1.5-1.9-.1-.2 0-.4.1-.5l.4-.4c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-.6-1.5c-.2-.4-.4-.4-.5-.4h-.3Z" />
+    </svg>
+  )
+}
+
+export function OkIcon(props) {
+  return (
+    <svg {...solidProps} {...props}>
+      <path d="M12 3.5a4.3 4.3 0 1 0 0 8.6 4.3 4.3 0 0 0 0-8.6Zm0 2a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6Zm-2.9 7.7 2 2-2.6 2.6 1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4-2.6-2.6 2-2-1.4-1.4-1.5 1.5-1.5-1.5-1.4 1.4Z" />
+    </svg>
+  )
+}
