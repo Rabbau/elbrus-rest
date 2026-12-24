@@ -11,9 +11,7 @@
 
 .inner {
   width: 100%;
-  max-width: 1445px;
-  margin: 0 auto;
-  padding: 19px 78px;
+  padding: 19px var(--gutter);
 }
 
 .list {
@@ -22,8 +20,6 @@
   justify-content: space-between;
   gap: 20px;
   width: 100%;
-  max-width: 1289px;
-  margin: 0 auto;
 }
 
 .link {
@@ -66,13 +62,6 @@
   transform: scaleX(1);
 }
 
-@media (max-width: 1200px) {
-  .inner {
-    padding-left: 32px;
-    padding-right: 32px;
-  }
-}
-
 @media (max-width: 1080px) {
   .inner {
     overflow-x: auto;
@@ -101,7 +90,7 @@
 
 @media (max-width: 480px) {
   .inner {
-    padding: 14px 16px;
+    padding: 14px var(--gutter);
   }
 
   .list {

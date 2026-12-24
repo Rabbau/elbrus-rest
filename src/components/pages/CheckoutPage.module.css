@@ -4,8 +4,6 @@
 
 .wrap {
   width: 100%;
-  max-width: 720px;
-  margin: 0 auto;
 }
 
 .backLink {
@@ -28,8 +26,8 @@
 }
 
 .form {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
@@ -282,8 +280,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 720px;
-  margin: 8px auto 0;
+  width: 100%;
+  margin: 8px 0 0;
   padding: 44px;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
@@ -340,7 +338,7 @@
 
 .confirmDetails {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 12px;
   width: 100%;
   margin: 28px 0 0;
@@ -351,10 +349,6 @@
   padding: 14px 16px;
   border-radius: var(--radius);
   background: rgba(0, 0, 0, 0.15);
-}
-
-.confirmDetails > div:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
 }
 
 .confirmDetails dt {
@@ -378,6 +372,36 @@
   justify-content: center;
   gap: 12px;
   margin-top: 28px;
+}
+
+@media (min-width: 1120px) {
+  .form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form > .block:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .form > .block:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .form > .block:nth-child(3) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .form > .block:nth-child(4) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .form > .submitBar {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 680px) {

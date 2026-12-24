@@ -22,8 +22,7 @@
   --radius: 8px;
   --radius-lg: 16px;
   --shadow: 0 24px 56px rgba(0, 0, 0, 0.28);
-  --container: 1200px;
-  --gutter: 24px;
+  --gutter: clamp(16px, 4.5vw, 78px);
   --font: 'Roboto', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 }
 
@@ -127,8 +126,6 @@ button:disabled {
 
 .container {
   width: 100%;
-  max-width: calc(var(--container) + var(--gutter) * 2);
-  margin: 0 auto;
   padding: 0 var(--gutter);
 }
 
@@ -321,22 +318,12 @@ button:disabled {
 }
 
 @media (max-width: 768px) {
-  :root {
-    --gutter: 18px;
-  }
-
   .page {
     padding: 28px 0 64px;
   }
 
   .section-head {
     margin-bottom: 20px;
-  }
-}
-
-@media (max-width: 480px) {
-  :root {
-    --gutter: 16px;
   }
 }
 

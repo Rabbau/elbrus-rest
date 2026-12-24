@@ -2,7 +2,7 @@
   position: relative;
   width: 100%;
   min-height: 560px;
-  padding: 56px 78px 52px;
+  padding: 56px var(--gutter) 52px;
   overflow: hidden;
   background-color: #211f20;
   background-image: url('../../assets/hero-banner.png');
@@ -29,9 +29,7 @@
   display: flex;
   align-items: center;
   width: 100%;
-  max-width: 1289px;
   min-height: 452px;
-  margin: 0 auto;
 }
 
 .content {
@@ -126,17 +124,10 @@
   transform: translateY(1px);
 }
 
-@media (max-width: 1200px) {
-  .hero {
-    padding-left: 32px;
-    padding-right: 32px;
-  }
-}
-
 @media (max-width: 940px) {
   .hero {
     min-height: 460px;
-    padding: 40px 24px;
+    padding: 40px var(--gutter);
   }
 
   .inner {
@@ -151,7 +142,7 @@
 @media (max-width: 720px) {
   .hero {
     min-height: 420px;
-    padding: 34px 20px;
+    padding: 34px var(--gutter);
     background-position: 62% center;
   }
 
@@ -176,7 +167,7 @@
 @media (max-width: 480px) {
   .hero {
     min-height: 390px;
-    padding: 28px 16px;
+    padding: 28px var(--gutter);
   }
 
   .inner {

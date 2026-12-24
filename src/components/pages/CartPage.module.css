@@ -91,6 +91,7 @@
 
 .itemDescription {
   display: -webkit-box;
+  max-width: 720px;
   margin-top: 6px;
   overflow: hidden;
   color: var(--text-muted);
@@ -154,8 +155,7 @@
 
 .summary {
   width: 100%;
-  max-width: 780px;
-  margin: 30px auto 0;
+  margin: 30px 0 0;
   padding: 22px 30px 26px;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
