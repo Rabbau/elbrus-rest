@@ -44,7 +44,8 @@ const persistCart = (items) => {
   if (typeof window === 'undefined') return
   try {
     window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items))
-  } catch {
+  } catch (error) {
+    void error
   }
 }
 
