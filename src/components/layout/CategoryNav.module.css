@@ -118,11 +118,11 @@
 .fade {
   position: absolute;
   top: 0;
-  left: 968px;
+  left: 1080px;
   z-index: 2;
-  width: 176px;
+  width: 210px;
   height: 78px;
-  background: linear-gradient(90deg, rgba(64, 60, 59, 0) 0%, var(--header) 82%, var(--header) 100%);
+  background: linear-gradient(90deg, rgba(64, 60, 59, 0) 0%, var(--header) 42%, var(--header) 100%);
   pointer-events: none;
 }
 
