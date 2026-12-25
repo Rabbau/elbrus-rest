@@ -1,11 +1,13 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useCart } from '../../store/cartStore'
-import { CartIcon, PhoneIcon, PinIcon, SearchIcon } from '../ui/Icons'
+import { CartIcon, PhoneIcon, PinIcon, SearchIcon, UserIcon } from '../ui/Icons'
 import styles from './Header.module.css'
 
 export function Header() {
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   const { totalCount } = useCart()
+  const showLogin = pathname === '/cart' || pathname === '/checkout'
 
   const openCart = () => {
     navigate('/cart')
@@ -53,14 +55,20 @@ export function Header() {
           </div>
         </div>
 
-        <button
-          className={styles.login}
-          type="button"
-          aria-disabled="true"
-          title="Вход появится в следующих версиях"
-        >
-          Войти
-        </button>
+        {showLogin ? (
+          <div className={styles.loginGroup}>
+            <span className={styles.loginDivider} aria-hidden="true" />
+            <button
+              className={styles.login}
+              type="button"
+              aria-disabled="true"
+              title="Вход появится в следующих версиях"
+            >
+              <UserIcon width={19} height={19} />
+              <span>Войти</span>
+            </button>
+          </div>
+        ) : null}
 
         <button
           className={styles.cartBtn}
@@ -70,6 +78,7 @@ export function Header() {
         >
           <CartIcon width={19} height={19} />
           <span>Корзина</span>
+          <span className={styles.cartDivider} aria-hidden="true" />
           <span className={styles.cartBadge}>{totalCount}</span>
         </button>
       </div>

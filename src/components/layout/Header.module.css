@@ -141,13 +141,30 @@
   opacity: 0.78;
 }
 
-.login {
+.loginGroup {
+  display: inline-flex;
+  align-items: center;
   flex-shrink: 0;
+  gap: 20px;
+}
+
+.loginDivider {
+  flex-shrink: 0;
+  width: 1px;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.login {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 9px;
   padding: 8px 4px;
   border-radius: 4px;
   color: var(--text);
-  font-size: 14px;
-  font-weight: 400;
+  font-size: 16px;
+  font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
   transition: opacity 0.2s ease;
@@ -178,6 +195,13 @@
 
 .cartBtn:hover {
   background: var(--accent-hover);
+}
+
+.cartDivider {
+  flex-shrink: 0;
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.28);
 }
 
 .cartBadge {
@@ -253,9 +277,13 @@
     grid-area: contacts;
   }
 
-  .login {
+  .loginGroup {
     grid-area: login;
     justify-self: end;
+    gap: 12px;
+  }
+
+  .login {
     padding: 6px 4px;
   }
 
@@ -282,8 +310,17 @@
     font-size: 13px;
   }
 
+  .loginGroup {
+    gap: 10px;
+  }
+
+  .loginDivider {
+    display: none;
+  }
+
   .login {
-    font-size: 13px;
+    gap: 6px;
+    font-size: 14px;
   }
 
   .cartBtn {

@@ -23,7 +23,7 @@
   --radius-lg: 16px;
   --shadow: 0 24px 56px rgba(0, 0, 0, 0.28);
   --gutter: clamp(16px, 4.5vw, 78px);
-  --font: 'Roboto', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font: 'Roboto', sans-serif;
 }
 
 *,

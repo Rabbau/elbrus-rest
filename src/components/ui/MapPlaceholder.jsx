@@ -81,7 +81,7 @@ export function MapPlaceholder({ className = '' }) {
           <circle cx="734" cy="212" r="17" />
           <circle cx="610" cy="228" r="10" />
         </g>
-        <text x="668" y="146" fill="#5e7a54" fontSize="11" fontFamily="Roboto, Arial, sans-serif">
+        <text x="668" y="146" fill="#5e7a54" fontSize="11" fontFamily="Roboto, sans-serif">
           Парк
         </text>
 
@@ -111,7 +111,7 @@ export function MapPlaceholder({ className = '' }) {
 
         <rect width="800" height="560" fill={`url(#${patternId})`} />
 
-        <g fill="#7a756b" fontSize="11" fontFamily="Roboto, Arial, sans-serif">
+        <g fill="#7a756b" fontSize="11" fontFamily="Roboto, sans-serif">
           <text x="34" y="270">ул. Корабельщиков</text>
           <text x="556" y="410" transform="rotate(-22 556 410)" fill="#587b89">
             Москва-река

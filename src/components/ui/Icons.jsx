@@ -130,6 +130,15 @@ export function SearchIcon(props) {
   )
 }
 
+export function UserIcon(props) {
+  return (
+    <svg {...baseProps} {...props}>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4.5 20.5c.6-4.1 3.6-6.3 7.5-6.3s6.9 2.2 7.5 6.3" />
+    </svg>
+  )
+}
+
 export function UpArrowIcon(props) {
   return (
     <svg {...baseProps} {...props}>

@@ -8,7 +8,7 @@
 - React 19 + Vite 8
 - React Router 7 (`BrowserRouter`)
 - Zustand для корзины
-- CSS Modules + общие токены в `src/index.css`
+- CSS Modules + общие токены в `src/index.css`; Roboto 400/500/700 подключён локально через `@fontsource/roboto`
 - Vitest + jsdom + Testing Library
 
 ## Запуск
