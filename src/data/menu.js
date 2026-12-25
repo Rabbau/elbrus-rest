@@ -2,8 +2,13 @@ import categoriesJson from './categories.json'
 import productsJson from './products.json'
 import settingsJson from './settings.json'
 
+const basePath = import.meta.env.BASE_URL
+
 export const categories = [...categoriesJson].sort((a, b) => a.order - b.order)
-export const products = productsJson
+export const products = productsJson.map((product) => ({
+  ...product,
+  image: `${basePath}${product.image.replace(/^\//, '')}`,
+}))
 export const settings = settingsJson
 
 const categoryById = new Map(categories.map((category) => [category.id, category]))
