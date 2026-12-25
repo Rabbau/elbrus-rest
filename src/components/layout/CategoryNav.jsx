@@ -1,19 +1,41 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { categories } from '../../data/menu'
+import { useCart } from '../../store/cartStore'
 import styles from './CategoryNav.module.css'
 
 export function CategoryNav() {
   const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const { totalCount } = useCart()
   const isHome = pathname === '/'
   const navRef = useRef(null)
   const [activeId, setActiveId] = useState(isHome ? categories[0]?.id : null)
+  const [stuck, setStuck] = useState(false)
+
+  useEffect(() => {
+    const updateStuck = () => {
+      const nav = navRef.current
+      if (!nav) return
+      const nextStuck = window.scrollY > 0 && nav.getBoundingClientRect().top <= 0.5
+      setStuck((previous) => (previous === nextStuck ? previous : nextStuck))
+    }
+
+    updateStuck()
+    window.addEventListener('scroll', updateStuck, { passive: true })
+    window.addEventListener('resize', updateStuck)
+
+    return () => {
+      window.removeEventListener('scroll', updateStuck)
+      window.removeEventListener('resize', updateStuck)
+    }
+  }, [pathname])
 
   useEffect(() => {
     if (!isHome) return undefined
 
     const updateActive = () => {
-      const navHeight = navRef.current?.offsetHeight ?? 60
+      const navHeight = navRef.current?.offsetHeight ?? 79
       const sections = categories
         .map((category) => document.getElementById(category.id))
         .filter(Boolean)
@@ -22,7 +44,7 @@ export function CategoryNav() {
 
       let currentId = sections[0].id
       for (const section of sections) {
-        if (section.getBoundingClientRect().top - navHeight <= 24) {
+        if (section.getBoundingClientRect().top <= navHeight + 24) {
           currentId = section.id
         } else {
           break
@@ -35,7 +57,7 @@ export function CategoryNav() {
         currentId = sections[sections.length - 1].id
       }
 
-      setActiveId(currentId)
+      setActiveId((previous) => (previous === currentId ? previous : currentId))
     }
 
     updateActive()
@@ -55,13 +77,20 @@ export function CategoryNav() {
     event.preventDefault()
     const section = document.getElementById(categoryId)
     if (!section) return
-    section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    const navHeight = navRef.current?.offsetHeight ?? 79
+    const top = section.getBoundingClientRect().top + window.scrollY - navHeight
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
     setActiveId(categoryId)
     window.history.replaceState(null, '', `#${categoryId}`)
   }
 
   return (
-    <nav ref={navRef} id="menu" className={styles.nav} aria-label="Категории меню">
+    <nav
+      ref={navRef}
+      id="menu"
+      className={`${styles.nav} ${stuck ? styles.stuck : ''}`.trim()}
+      aria-label="Категории меню"
+    >
       <div className={styles.inner}>
         <div className={styles.list}>
           {categories.map((category) => {
@@ -70,7 +99,7 @@ export function CategoryNav() {
               <Link
                 key={category.id}
                 to={isHome ? `#${category.id}` : `/#${category.id}`}
-                className={`${styles.link} ${isActive ? styles.linkActive : ''}`}
+                className={`${styles.link} ${isActive ? styles.linkActive : ''}`.trim()}
                 aria-current={isActive ? 'true' : undefined}
                 onClick={(event) => handleClick(event, category.id)}
               >
@@ -79,6 +108,21 @@ export function CategoryNav() {
             )
           })}
         </div>
+
+        {stuck ? <span className={styles.fade} aria-hidden="true" /> : null}
+
+        {stuck ? (
+          <button
+            type="button"
+            className={styles.cartBtn}
+            onClick={() => navigate('/cart')}
+            aria-label={`Корзина, товаров: ${totalCount}`}
+          >
+            <span className={styles.cartLabel}>Корзина</span>
+            <span className={styles.cartDivider} aria-hidden="true" />
+            <span className={styles.cartBadge}>{totalCount}</span>
+          </button>
+        ) : null}
       </div>
     </nav>
   )

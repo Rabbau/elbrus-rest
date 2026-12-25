@@ -1,6 +1,9 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useCart } from '../../store/cartStore'
-import { CartIcon, PhoneIcon, PinIcon, SearchIcon, UserIcon } from '../ui/Icons'
+import iconCalling from '../../assets/icon-calling.svg'
+import iconLocation from '../../assets/icon-location-input.svg'
+import iconSearch from '../../assets/icon-search.svg'
+import { UserIcon } from '../ui/Icons'
 import styles from './Header.module.css'
 
 export function Header() {
@@ -21,7 +24,14 @@ export function Header() {
         </Link>
 
         <div className={styles.addressBox} title="Поиск по адресу пока недоступен">
-          <PinIcon className={styles.addressPin} width={18} height={18} />
+          <img
+            className={styles.addressPin}
+            src={iconLocation}
+            alt=""
+            aria-hidden="true"
+            width="17"
+            height="20"
+          />
           <input
             className={styles.address}
             type="text"
@@ -35,7 +45,7 @@ export function Header() {
             aria-label="Найти адрес на карте"
             disabled
           >
-            <SearchIcon width={17} height={17} />
+            <img src={iconSearch} alt="" aria-hidden="true" width="20" height="21" />
           </button>
         </div>
 
@@ -45,7 +55,7 @@ export function Header() {
             href="tel:+79005553535"
             aria-label="Позвонить в ресторан"
           >
-            <PhoneIcon width={18} height={18} />
+            <img src={iconCalling} alt="" aria-hidden="true" width="16" height="16" />
           </a>
           <div className={styles.contactsText}>
             <span className={styles.contactsLabel}>Контакты:</span>
@@ -64,7 +74,7 @@ export function Header() {
               aria-disabled="true"
               title="Вход появится в следующих версиях"
             >
-              <UserIcon width={19} height={19} />
+              <UserIcon width={24} height={24} />
               <span>Войти</span>
             </button>
           </div>
@@ -76,8 +86,7 @@ export function Header() {
           onClick={openCart}
           aria-label={`Корзина, товаров: ${totalCount}`}
         >
-          <CartIcon width={19} height={19} />
-          <span>Корзина</span>
+          <span className={styles.cartLabel}>Корзина</span>
           <span className={styles.cartDivider} aria-hidden="true" />
           <span className={styles.cartBadge}>{totalCount}</span>
         </button>
