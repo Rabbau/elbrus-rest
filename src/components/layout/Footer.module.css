@@ -108,6 +108,10 @@
 }
 
 @media (max-width: 760px) {
+  .footer {
+    padding-bottom: 76px;
+  }
+
   .top {
     flex-direction: column;
     gap: 24px;

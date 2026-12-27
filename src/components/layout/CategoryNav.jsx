@@ -10,6 +10,7 @@ export function CategoryNav() {
   const { totalCount } = useCart()
   const isHome = pathname === '/'
   const navRef = useRef(null)
+  const listRef = useRef(null)
   const [activeId, setActiveId] = useState(isHome ? categories[0]?.id : null)
   const [stuck, setStuck] = useState(false)
 
@@ -70,6 +71,21 @@ export function CategoryNav() {
     }
   }, [isHome])
 
+  useEffect(() => {
+    const list = listRef.current
+    if (!list || !activeId || list.scrollWidth <= list.clientWidth + 1) return
+    if (typeof window.matchMedia !== 'function') return
+    if (!window.matchMedia('(max-width: 1369px)').matches) return
+
+    const activeLink = list.querySelector(`[data-category-id="${activeId}"]`)
+    if (!activeLink) return
+
+    const listRect = list.getBoundingClientRect()
+    const linkRect = activeLink.getBoundingClientRect()
+    const delta = linkRect.left - listRect.left - (listRect.width - linkRect.width) / 2
+    list.scrollTo({ left: list.scrollLeft + delta, behavior: 'smooth' })
+  }, [activeId])
+
   const handleClick = (event, categoryId) => {
     if (!isHome) return
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
@@ -92,7 +108,7 @@ export function CategoryNav() {
       aria-label="Категории меню"
     >
       <div className={styles.inner}>
-        <div className={styles.list}>
+        <div className={styles.list} ref={listRef}>
           {categories.map((category) => {
             const isActive = isHome && activeId === category.id
             return (
@@ -100,6 +116,7 @@ export function CategoryNav() {
                 key={category.id}
                 to={isHome ? `#${category.id}` : `/#${category.id}`}
                 className={`${styles.link} ${isActive ? styles.linkActive : ''}`.trim()}
+                data-category-id={category.id}
                 aria-current={isActive ? 'true' : undefined}
                 onClick={(event) => handleClick(event, category.id)}
               >

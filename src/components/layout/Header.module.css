@@ -233,3 +233,243 @@
   font-weight: 700;
   line-height: 1;
 }
+
+@media (max-width: 1369px) {
+  .header {
+    height: 84px;
+  }
+
+  .inner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 84px;
+    padding: 0 var(--gutter);
+  }
+
+  .logo {
+    position: static;
+    flex-shrink: 0;
+    font-size: 22px;
+    line-height: 22px;
+    letter-spacing: 0.13em;
+  }
+
+  .addressBox {
+    position: relative;
+    top: auto;
+    left: auto;
+    flex: 1 1 220px;
+    width: auto;
+    min-width: 0;
+    max-width: 555px;
+    height: 46px;
+    padding: 0 42px;
+  }
+
+  .addressPin {
+    top: 13px;
+    left: 12px;
+  }
+
+  .address {
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .searchBtn {
+    top: 11px;
+    right: 14px;
+  }
+
+  .contacts {
+    position: static;
+    flex-shrink: 0;
+    align-items: center;
+    margin-left: auto;
+  }
+
+  .phoneIcon {
+    margin-top: 0;
+  }
+
+  .contactsLabel {
+    font-size: 11px;
+  }
+
+  .contactsPhone {
+    font-size: 15px;
+  }
+
+  .loginGroup {
+    position: static;
+    flex-shrink: 0;
+    height: 46px;
+  }
+
+  .loginDivider {
+    height: 32px;
+  }
+
+  .login {
+    gap: 8px;
+    height: 46px;
+    margin-left: 14px;
+    font-size: 16px;
+  }
+
+  .cartBtn {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    width: auto;
+    min-width: 128px;
+    height: 46px;
+    padding: 0 14px;
+  }
+
+  .cartLabel {
+    position: static;
+    display: inline;
+    height: auto;
+    font-size: 13.5px;
+    line-height: 1;
+  }
+
+  .cartDivider {
+    position: static;
+    flex-shrink: 0;
+    width: 1px;
+    height: 26px;
+  }
+
+  .cartBadge {
+    position: static;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 900px) {
+  .loginGroup {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .header {
+    height: auto;
+  }
+
+  .inner {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    grid-template-areas:
+      'logo contacts login cart'
+      'address address address address';
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 10px;
+    height: auto;
+    padding: 10px var(--gutter) 12px;
+  }
+
+  .logo {
+    grid-area: logo;
+    font-size: 20px;
+    line-height: 20px;
+    letter-spacing: 0.12em;
+  }
+
+  .addressBox {
+    grid-area: address;
+    width: 100%;
+    max-width: none;
+    height: 44px;
+    padding: 0 40px 0 38px;
+  }
+
+  .addressPin {
+    top: 12px;
+    left: 11px;
+    width: 15px;
+    height: 18px;
+  }
+
+  .address {
+    font-size: 15px;
+  }
+
+  .searchBtn {
+    top: 10px;
+    right: 12px;
+  }
+
+  .contacts {
+    grid-area: contacts;
+    justify-self: end;
+    margin-left: 0;
+  }
+
+  .contactsText {
+    display: none;
+  }
+
+  .phoneIcon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .loginGroup {
+    display: flex;
+    grid-area: login;
+    align-items: center;
+    height: auto;
+  }
+
+  .loginDivider {
+    display: none;
+  }
+
+  .login {
+    justify-content: center;
+    gap: 0;
+    width: 40px;
+    height: 40px;
+    margin-left: 0;
+    padding: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .login span {
+    display: none;
+  }
+
+  .cartBtn {
+    grid-area: cart;
+    min-width: 0;
+    height: 40px;
+    padding: 0 12px;
+    gap: 6px;
+    border-radius: 8px;
+  }
+
+  .cartLabel {
+    font-size: 12px;
+  }
+
+  .cartDivider {
+    height: 20px;
+  }
+
+  .cartBadge {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+  }
+}
